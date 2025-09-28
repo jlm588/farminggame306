@@ -1,0 +1,150 @@
+[gd_scene load_steps=22 format=3 uid="uid://blbwu7v1mwrt8"]
+
+[ext_resource type="Script" uid="uid://jqqy43y7iht0" path="res://src/main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://c2vxviq8ju5if" path="res://src/field_root.gd" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cfktvm4b3w5xb" path="res://art/seed.png" id="3_lquwl"]
+[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://src/plant_inv.gd" id="3_w48qg"]
+[ext_resource type="Texture2D" uid="uid://b603msc8nt5x1" path="res://art/grow.png" id="4_7mycd"]
+[ext_resource type="Resource" uid="uid://dkm0tblkjephj" path="res://plant/eggplant.tres" id="4_vivmo"]
+[ext_resource type="Resource" uid="uid://dfy2o6atwqymv" path="res://plant/tomato.tres" id="5_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://df1imj4jtd158" path="res://art/plant.png" id="5_272bh"]
+[ext_resource type="Texture2D" uid="uid://dt8116rbiueu8" path="res://art/hoe.png" id="6_5vw27"]
+[ext_resource type="Texture2D" uid="uid://dgu63xbn0wr64" path="res://art/seed_tomato.png" id="6_efxa6"]
+[ext_resource type="Texture2D" uid="uid://c8tr3y06v0mbb" path="res://art/grow_tomato.png" id="7_dg77c"]
+[ext_resource type="Texture2D" uid="uid://de4yofd6buly3" path="res://art/water.png" id="7_kek77"]
+[ext_resource type="Texture2D" uid="uid://1w6qoi7c46hs" path="res://art/shovel.png" id="8_4c57u"]
+[ext_resource type="Texture2D" uid="uid://b03h35c1qbjiu" path="res://art/plant_tomato.png" id="8_ycdy4"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5vw27"]
+texture = ExtResource("3_lquwl")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kek77"]
+texture = ExtResource("4_7mycd")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4c57u"]
+texture = ExtResource("5_272bh")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w48qg"]
+texture = ExtResource("6_efxa6")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vivmo"]
+texture = ExtResource("7_dg77c")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2cqfq"]
+texture = ExtResource("8_ycdy4")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_efxa6"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_kek77")
+sources/0 = SubResource("TileSetAtlasSource_5vw27")
+sources/2 = SubResource("TileSetAtlasSource_4c57u")
+sources/4 = SubResource("TileSetAtlasSource_vivmo")
+sources/3 = SubResource("TileSetAtlasSource_w48qg")
+sources/5 = SubResource("TileSetAtlasSource_2cqfq")
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_0xm2m")
+
+[node name="FieldRoot" type="Node2D" parent="."]
+script = ExtResource("2_h2yge")
+plant_inv = Array[ExtResource("3_w48qg")]([ExtResource("4_vivmo"), ExtResource("5_2cqfq")])
+
+[node name="FieldMap" type="TileMap" parent="FieldRoot"]
+position = Vector2(8, 16)
+tile_set = SubResource("TileSet_efxa6")
+format = 2
+
+[node name="GroundLayer" type="TileMapLayer" parent="FieldRoot/FieldMap"]
+tile_set = SubResource("TileSet_efxa6")
+
+[node name="PlantLayer" type="TileMapLayer" parent="FieldRoot/FieldMap"]
+tile_set = SubResource("TileSet_efxa6")
+
+[node name="Inventory" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -76.0
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Seed_Eggplant" type="Button" parent="Inventory"]
+layout_mode = 2
+text = "Eggplant"
+
+[node name="Seed_Tomato" type="Button" parent="Inventory"]
+layout_mode = 2
+text = "Tomato"
+
+[node name="Tools" type="HBoxContainer" parent="."]
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -89.0
+offset_top = -32.0
+offset_right = 89.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="Tool_Hoe" type="Button" parent="Tools"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+text = "Hoe"
+icon = ExtResource("6_5vw27")
+
+[node name="Tool_Water" type="Button" parent="Tools"]
+layout_mode = 2
+text = "Water"
+icon = ExtResource("7_kek77")
+
+[node name="Tool_Shovel" type="Button" parent="Tools"]
+layout_mode = 2
+text = "Shovel"
+icon = ExtResource("8_4c57u")

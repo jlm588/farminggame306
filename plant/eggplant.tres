@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PlanteInv" load_steps=2 format=3 uid="uid://dkm0tblkjephj"]
+
+[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://src/plant_inv.gd" id="1_g7bee"]
+
+[resource]
+script = ExtResource("1_g7bee")
+plant_name = "Eggplant"
+grow_source_id = 1
+plant_source_id = 2
+metadata/_custom_type_script = "uid://dstu2fwykfdj7"
