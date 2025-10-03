@@ -7,7 +7,7 @@ var soil: int = Soil.GRASS
 
 # Saturation
 var saturation: int = 0
-var saturation_max: int = 10
+var saturation_max: int = 20
 
 # Seed
 var has_seed: bool = false

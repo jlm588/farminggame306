@@ -5,13 +5,13 @@ enum Soil  { GRASS, DRY, WET }
 enum Tool  { NONE, HOE, WATER, SHOVEL }
 
 @onready var ground_map: TileMap = $GroundMap
-@onready var plant_map:  TileMap = $PlantMap
+@onready var plant_map: TileMap = $PlantMap
 
 
 @export var GROUND_SOURCE_ID: int = 0
 const ATLAS_GRASS := Vector2i(0, 0)
-const ATLAS_DRY   := Vector2i(1, 0)
-const ATLAS_WET   := Vector2i(2, 0)
+const ATLAS_DRY := Vector2i(1, 0)
+const ATLAS_WET:= Vector2i(2, 0)
 
 @export var CROP_SOURCE_ID: int = 1
 @export var plant_inv: Array[PlanteInv] = []
@@ -19,7 +19,7 @@ const ATLAS_WET   := Vector2i(2, 0)
 const GRID_SIZE := 10
 var cells: Dictionary[Vector2i, CellData] = {}
 
-@export var water_add: int = 5
+@export var water_add: int = 10
 const TICK_INTERVAL := 1.0
 var tick_accum := 0.0
 
@@ -113,7 +113,7 @@ func draw_plant(pos: Vector2i, stage_idx: int) -> void:
 
 
 func handle_click(screen_pos: Vector2, tool: int, seed_type: String) -> void:
-	var local     := ground_map.to_local(screen_pos)
+	var local := ground_map.to_local(screen_pos)
 	var cell_pos  := ground_map.local_to_map(local)
 	if not in_bounds(cell_pos):
 		return
@@ -177,7 +177,6 @@ func harvest(pos: Vector2i, cell: CellData) -> void:
 	cell.stage_ticks = 0
 	cell.ripe_value = 0
 	draw_plant(pos, -1)
-
 
 
 func in_bounds(p: Vector2i) -> bool:
