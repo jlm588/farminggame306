@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b03h35c1qbjiu"
-path="res://.godot/imported/plant_tomato.png-9a910a750db4cc701d58a295c988f47d.ctex"
+uid="uid://bendh5twpi3g"
+path="res://.godot/imported/tool_watering_can.png-8ed11f36ae98279d8e9c53d9ccd94579.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/plant_tomato.png"
-dest_files=["res://.godot/imported/plant_tomato.png-9a910a750db4cc701d58a295c988f47d.ctex"]
+source_file="res://art/tool_watering_can.png"
+dest_files=["res://.godot/imported/tool_watering_can.png-8ed11f36ae98279d8e9c53d9ccd94579.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://df1imj4jtd158"
-path="res://.godot/imported/plant.png-de2531d05456ea3ff402e03e05c756cb.ctex"
+uid="uid://hkj6rom8uqm6"
+path="res://.godot/imported/farming_tileset.png-dbce93d053228a1a69bcf978c1dc9bc1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/plant.png"
-dest_files=["res://.godot/imported/plant.png-de2531d05456ea3ff402e03e05c756cb.ctex"]
+source_file="res://art/farming_tileset.png"
+dest_files=["res://.godot/imported/farming_tileset.png-dbce93d053228a1a69bcf978c1dc9bc1.ctex"]
 
 [params]
 

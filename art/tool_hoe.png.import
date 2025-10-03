@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dt8116rbiueu8"
-path="res://.godot/imported/hoe.png-98931260b803bfa269c4e7f636cf62b7.ctex"
+uid="uid://daiufk3lu4vv6"
+path="res://.godot/imported/tool_hoe.png-4db40a88692d5a43f130c864a9da2f00.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/hoe.png"
-dest_files=["res://.godot/imported/hoe.png-98931260b803bfa269c4e7f636cf62b7.ctex"]
+source_file="res://art/tool_hoe.png"
+dest_files=["res://.godot/imported/tool_hoe.png-4db40a88692d5a43f130c864a9da2f00.ctex"]
 
 [params]
 

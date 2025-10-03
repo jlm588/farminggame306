@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://de4yofd6buly3"
-path="res://.godot/imported/water.png-af3cf2c8f777e56972540a1d34848554.ctex"
+uid="uid://2ntw642nblaf"
+path="res://.godot/imported/Crop_Spritesheet.png-15084629d8ed7d19e697567f86ee1da0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/water.png"
-dest_files=["res://.godot/imported/water.png-af3cf2c8f777e56972540a1d34848554.ctex"]
+source_file="res://art/Crop_Spritesheet.png"
+dest_files=["res://.godot/imported/Crop_Spritesheet.png-15084629d8ed7d19e697567f86ee1da0.ctex"]
 
 [params]
 

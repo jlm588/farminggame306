@@ -2,26 +2,34 @@ extends Control
 
 enum Tool { NONE, HOE, WATER, SHOVEL }
 
-@onready var field_root: Node = $FieldRoot
-@onready var tool_hoe: Button = $Tools/Tool_Hoe
-@onready var tool_water: Button = $Tools/Tool_Water
-@onready var tool_shovel: Button = $Tools/Tool_Shovel
-@onready var eggplant_btn: Button = $Inventory/Seed_Eggplant
-@onready var tomato_btn: Button = $Inventory/Seed_Tomato
+@onready var field_root = $FieldRoot
+@onready var seed_bag = $Inventory
+
+@onready var tool_hoe = $Tools/Tool_Hoe
+@onready var tool_water = $Tools/Tool_Water
+@onready var tool_shovel = $Tools/Tool_Shovel
+
+@onready var eggplant_btn = $Inventory/Seed_Eggplant
+@onready var tomato_btn = $Inventory/Seed_Tomato
 
 
 var selected_tool: Tool = Tool.NONE     
 var selected_seed_type: String = ""
 
 func _ready() -> void:
+	hide_seed_bag()
+	
 	tool_hoe.pressed.connect(func():
 		selected_tool = Tool.HOE
+		hide_seed_bag()
 	)
 	tool_water.pressed.connect(func():
 		selected_tool = Tool.WATER	
+		hide_seed_bag()
 	)
 	tool_shovel.pressed.connect(func():
 		selected_tool = Tool.SHOVEL
+		show_seed_bag()
 	)
 	eggplant_btn.pressed.connect(func():
 		selected_seed_type = "Eggplant"
@@ -29,6 +37,13 @@ func _ready() -> void:
 	tomato_btn.pressed.connect(func():
 		selected_seed_type = "Tomato"
 	)
+	
+func hide_seed_bag() -> void:
+	seed_bag.visible = false
+	selected_seed_type = "" 
+
+func show_seed_bag() -> void:
+	seed_bag.visible = true
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

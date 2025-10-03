@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b603msc8nt5x1"
-path="res://.godot/imported/grow.png-229f379cd8c7b5df3b1a5e9e3ec575db.ctex"
+uid="uid://cp5qekqjaw1sw"
+path="res://.godot/imported/tool_shovel.png-64a9570ddac9f1d0778a90f34572c30c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/grow.png"
-dest_files=["res://.godot/imported/grow.png-229f379cd8c7b5df3b1a5e9e3ec575db.ctex"]
+source_file="res://art/tool_shovel.png"
+dest_files=["res://.godot/imported/tool_shovel.png-64a9570ddac9f1d0778a90f34572c30c.ctex"]
 
 [params]
 
