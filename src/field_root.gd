@@ -23,6 +23,7 @@ var cells: Dictionary[Vector2i, CellData] = {}
 const TICK_INTERVAL := 1.0
 var tick_accum := 0.0
 
+signal money_changed(current: int)
 var money: int = 0
 
 func _ready() -> void:
@@ -169,6 +170,7 @@ func apply_shovel(pos: Vector2i, cell: CellData, seed_type: String) -> void:
 
 func harvest(pos: Vector2i, cell: CellData) -> void:
 	money += cell.ripe_value
+	money_changed.emit(money)
 	cell.has_seed = false
 	cell.seed_type = ""
 	cell.stage_idx = -1
