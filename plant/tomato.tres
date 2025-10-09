@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlanteInv" load_steps=2 format=3 uid="uid://dfy2o6atwqymv"]
+
+[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://src/plant_inv.gd" id="1_v6u73"]
+
+[resource]
+script = ExtResource("1_v6u73")
+plant_name = "Tomato"
+atlas_per_stage = Array[Vector2i]([Vector2i(4, 8), Vector2i(1, 8), Vector2i(0, 8)])
+ticks_per_stage = Array[int]([5, 4])
+harvest_value = 4
+metadata/_custom_type_script = "uid://dstu2fwykfdj7"

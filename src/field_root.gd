@@ -1,0 +1,183 @@
+
+extends Node2D
+
+enum Soil  { GRASS, DRY, WET }
+enum Tool  { NONE, HOE, WATER, SHOVEL }
+
+@onready var ground_map: TileMap = $GroundMap
+@onready var plant_map: TileMap = $PlantMap
+
+
+@export var GROUND_SOURCE_ID: int = 0
+const ATLAS_GRASS := Vector2i(0, 0)
+const ATLAS_DRY := Vector2i(1, 0)
+const ATLAS_WET:= Vector2i(2, 0)
+
+@export var CROP_SOURCE_ID: int = 1
+@export var plant_inv: Array[PlanteInv] = []
+
+const GRID_SIZE := 10
+var cells: Dictionary[Vector2i, CellData] = {}
+
+@export var water_add: int = 10
+const TICK_INTERVAL := 1.0
+var tick_accum := 0.0
+
+signal money_changed(current: int)
+var money: int = 0
+
+func _ready() -> void:
+	init_field()
+
+
+func _process(delta: float) -> void:
+	tick_accum += delta
+	if tick_accum >= TICK_INTERVAL:
+		tick_accum = 0.0
+		tick_update()
+
+
+func init_field() -> void:
+	cells.clear()
+	ground_map.clear()
+	plant_map.clear()
+	for y in GRID_SIZE:
+		for x in GRID_SIZE:
+			var pos := Vector2i(x, y)
+			var c := CellData.new()
+			c.soil = Soil.GRASS
+			c.saturation = 0
+			c.saturation_max = 5
+			c.has_seed = false
+			c.seed_type = ""
+			c.stage_idx = -1
+			c.stage_ticks = 0
+			c.ripe_value = 0
+			cells[pos] = c
+			draw_ground(pos, Soil.GRASS)
+			draw_plant(pos, -1)
+
+
+func tick_update() -> void:
+	for pos in cells.keys():
+		var c: CellData = cells[pos]
+		# Manage wet to dry
+		if c.soil == Soil.WET:
+			if c.saturation > 0:
+				c.saturation -= 1
+			if c.saturation <= 0:
+				c.saturation = 0
+				c.soil = Soil.DRY
+				draw_ground(pos, Soil.DRY)
+		# Manange growth 
+		if c.has_seed and c.stage_idx >= 0:
+			var p := get_plant_by_name(c.seed_type)
+			var last_idx := p.atlas_per_stage.size() - 1
+			if c.soil == Soil.WET and c.stage_idx < last_idx:
+					c.stage_ticks += 1
+					var need := p.ticks_per_stage[c.stage_idx]
+					if c.stage_ticks >= need:
+						c.stage_idx += 1
+						c.stage_ticks = 0
+						draw_plant(pos, c.stage_idx)
+		cells[pos] = c
+		
+
+func get_plant_by_name(plant_name: String) -> PlanteInv:
+	for p in plant_inv:
+		if p.plant_name == plant_name:
+			return p
+	return null
+	
+func draw_ground(pos: Vector2i, soil: int) -> void:
+	var atlas := ATLAS_GRASS
+	if soil == Soil.DRY:
+		atlas = ATLAS_DRY
+	elif soil == Soil.WET:
+		atlas = ATLAS_WET
+	ground_map.set_cell(0, pos, GROUND_SOURCE_ID, atlas)
+	
+	
+func draw_plant(pos: Vector2i, stage_idx: int) -> void:
+	if stage_idx < 0:
+		plant_map.erase_cell(0, pos)
+		return
+	var c := cells[pos]
+	var p := get_plant_by_name(c.seed_type)
+	if p == null:
+		plant_map.erase_cell(0, pos)
+		return
+	var atlas := p.atlas_per_stage[stage_idx]
+	plant_map.set_cell(0, pos, CROP_SOURCE_ID, atlas)
+
+
+
+func handle_click(screen_pos: Vector2, tool: int, seed_type: String) -> void:
+	var local := ground_map.to_local(screen_pos)
+	var cell_pos  := ground_map.local_to_map(local)
+	if not in_bounds(cell_pos):
+		return
+	var cell: CellData = cells[cell_pos]
+	match tool:
+		Tool.HOE:
+			apply_hoe(cell_pos, cell)
+		Tool.WATER:
+			apply_water(cell_pos, cell)
+		Tool.SHOVEL:
+			apply_shovel(cell_pos, cell, seed_type)
+		Tool.NONE:
+			pass
+	cells[cell_pos] = cell  
+
+
+func apply_hoe(pos: Vector2i, cell: CellData) -> void:
+	if cell.soil == Soil.GRASS:
+		cell.soil = Soil.DRY
+		cell.saturation = 0
+		draw_ground(pos, Soil.DRY)
+		return
+	if cell.has_seed:
+		var p := get_plant_by_name(cell.seed_type)
+		if p and cell.stage_idx == p.atlas_per_stage.size() - 1:
+			harvest(pos, cell)
+
+
+func apply_water(pos: Vector2i, cell: CellData) -> void:
+	if cell.soil == CellData.Soil.GRASS:
+		return 
+	if cell.soil == CellData.Soil.DRY or cell.soil == CellData.Soil.WET:
+		cell.saturation = min(cell.saturation + water_add, cell.saturation_max)
+		if cell.saturation > 0:
+			cell.soil = CellData.Soil.WET
+		draw_ground(pos, cell.soil)
+
+func apply_shovel(pos: Vector2i, cell: CellData, seed_type: String) -> void:
+	if seed_type == "":
+		return
+	if cell.has_seed:
+		return
+	if not (cell.soil == Soil.DRY or cell.soil == Soil.WET):
+		return
+	var p := get_plant_by_name(seed_type)
+	if p == null:
+		return
+	cell.has_seed   = true
+	cell.seed_type  = seed_type
+	cell.stage_idx  = 0
+	cell.stage_ticks = 0
+	cell.ripe_value = p.harvest_value
+	draw_plant(pos, cell.stage_idx)
+
+func harvest(pos: Vector2i, cell: CellData) -> void:
+	money += cell.ripe_value
+	money_changed.emit(money)
+	cell.has_seed = false
+	cell.seed_type = ""
+	cell.stage_idx = -1
+	cell.stage_ticks = 0
+	cell.ripe_value = 0
+	draw_plant(pos, -1)
+
+
+func in_bounds(p: Vector2i) -> bool:
+	return p.x >= 0 and p.y >= 0 and p.x < GRID_SIZE and p.y < GRID_SIZE
