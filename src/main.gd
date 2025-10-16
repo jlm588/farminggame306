@@ -1,0 +1,128 @@
+extends Control
+
+enum Tool { NONE, HOE, WATER, SHOVEL }
+
+@onready var field_root = $FieldRoot
+@onready var seed_bag = $Inventory
+@onready var money_label = $HUD/MoneyLabel
+
+@onready var tool_hoe = $Tools/Tool_Hoe
+@onready var tool_water = $Tools/Tool_Water
+@onready var tool_shovel = $Tools/Tool_Shovel
+
+@onready var eggplant_btn = $Inventory/Seed_Eggplant
+@onready var tomato_btn = $Inventory/Seed_Tomato
+
+# Cursor icons 
+const CURSOR_ICONS = {
+	Tool.HOE: "res://art/tool_hoe.png",
+	Tool.WATER: "res://art/tool_water.png",
+	Tool.SHOVEL: "res://art/tool_shovel.png"
+}
+
+var selected_tool: Tool = Tool.NONE     
+var selected_seed_type: String = ""
+
+
+func _ready() -> void:
+
+	hide_seed_bag()
+	update_money(field_root.money if "money" in field_root else 0)
+	field_root.money_changed.connect(update_money)
+
+
+	# Tool button signals
+	tool_hoe.pressed.connect(func(): select_tool(Tool.HOE))
+	tool_water.pressed.connect(func(): select_tool(Tool.WATER))
+	tool_shovel.pressed.connect(func(): select_tool(Tool.SHOVEL))
+
+	# Seed buttons
+	eggplant_btn.pressed.connect(func(): selected_seed_type = "Eggplant")
+	tomato_btn.pressed.connect(func(): selected_seed_type = "Tomato")
+
+	# Start with default tool
+	select_tool(Tool.SHOVEL)
+
+
+
+# Tool selection logic
+func select_tool(tool: Tool) -> void:
+	selected_tool = tool
+
+	# Reset highlights and scale
+	for btn in [tool_hoe, tool_water, tool_shovel]:
+		btn.modulate = Color.WHITE
+
+	# Highlight selected tool
+	match tool:
+		Tool.HOE:
+			tool_hoe.modulate = Color.YELLOW
+		Tool.WATER:
+			tool_water.modulate = Color.YELLOW
+		Tool.SHOVEL:
+			tool_shovel.modulate = Color.YELLOW
+
+	# Update cursor
+	var cursor_path = CURSOR_ICONS.get(tool, "")
+	if cursor_path != "" and ResourceLoader.exists(cursor_path):
+		# Offset so cursor is centered
+		Input.set_custom_mouse_cursor(load(cursor_path), Input.CURSOR_ARROW, Vector2(16, 16))
+
+		
+	# Seed bag visible only for shovel
+	seed_bag.visible = (tool == Tool.SHOVEL)
+	if tool != Tool.SHOVEL:
+		selected_seed_type = ""
+
+
+
+# Seed bag helper functions
+func hide_seed_bag() -> void:
+	seed_bag.visible = false
+	selected_seed_type = "" 
+
+func show_seed_bag() -> void:
+	seed_bag.visible = true
+
+# Money display
+func update_money(current: int) -> void:
+	if money_label:
+		money_label.text = "$ %d" % current
+
+# Input handling
+func _unhandled_input(event: InputEvent) -> void:
+	# Mouse click for tools/seeds
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		if selected_tool == Tool.NONE:
+			return
+		field_root.call("handle_click",
+			get_viewport().get_mouse_position(),
+			selected_tool,
+			selected_seed_type
+		)
+
+	# Hotkeys for tools (1,2,3)
+	if event is InputEventKey and event.pressed:
+		match event.keycode:
+			KEY_1: select_tool(Tool.HOE)
+			KEY_2: select_tool(Tool.WATER)
+			KEY_3: select_tool(Tool.SHOVEL)
+			
+	# Add inside _unhandled_input
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			select_next_tool()
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			select_previous_tool()
+
+func select_next_tool() -> void:
+	var tool_order = [Tool.HOE, Tool.WATER, Tool.SHOVEL]
+	var index = tool_order.find(selected_tool)
+	var next_index = (index + 1) % tool_order.size()
+	select_tool(tool_order[next_index])
+
+func select_previous_tool() -> void:
+	var tool_order = [Tool.HOE, Tool.WATER, Tool.SHOVEL]
+	var index = tool_order.find(selected_tool)
+	var prev_index = (index - 1 + tool_order.size()) % tool_order.size()
+	select_tool(tool_order[prev_index])
