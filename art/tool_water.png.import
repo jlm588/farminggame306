@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bendh5twpi3g"
-path="res://.godot/imported/tool_watering_can.png-8ed11f36ae98279d8e9c53d9ccd94579.ctex"
+path="res://.godot/imported/tool_water.png-a191ca020f59f17d9b08a87453232cf0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/tool_watering_can.png"
-dest_files=["res://.godot/imported/tool_watering_can.png-8ed11f36ae98279d8e9c53d9ccd94579.ctex"]
+source_file="res://art/tool_water.png"
+dest_files=["res://.godot/imported/tool_water.png-a191ca020f59f17d9b08a87453232cf0.ctex"]
 
 [params]
 

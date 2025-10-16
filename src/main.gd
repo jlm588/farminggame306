@@ -25,6 +25,7 @@ var selected_seed_type: String = ""
 
 
 func _ready() -> void:
+
 	hide_seed_bag()
 	update_money(field_root.money if "money" in field_root else 0)
 	field_root.money_changed.connect(update_money)
@@ -40,7 +41,7 @@ func _ready() -> void:
 	tomato_btn.pressed.connect(func(): selected_seed_type = "Tomato")
 
 	# Start with default tool
-	select_tool(Tool.HOE)
+	select_tool(Tool.SHOVEL)
 
 
 
@@ -67,6 +68,7 @@ func select_tool(tool: Tool) -> void:
 		# Offset so cursor is centered
 		Input.set_custom_mouse_cursor(load(cursor_path), Input.CURSOR_ARROW, Vector2(16, 16))
 
+		
 	# Seed bag visible only for shovel
 	seed_bag.visible = (tool == Tool.SHOVEL)
 	if tool != Tool.SHOVEL:
@@ -82,14 +84,10 @@ func hide_seed_bag() -> void:
 func show_seed_bag() -> void:
 	seed_bag.visible = true
 
-
-
 # Money display
 func update_money(current: int) -> void:
 	if money_label:
 		money_label.text = "$ %d" % current
-
-
 
 # Input handling
 func _unhandled_input(event: InputEvent) -> void:
@@ -105,7 +103,26 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	# Hotkeys for tools (1,2,3)
 	if event is InputEventKey and event.pressed:
-		match event.scancode:
+		match event.keycode:
 			KEY_1: select_tool(Tool.HOE)
 			KEY_2: select_tool(Tool.WATER)
 			KEY_3: select_tool(Tool.SHOVEL)
+			
+	# Add inside _unhandled_input
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			select_next_tool()
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			select_previous_tool()
+
+func select_next_tool() -> void:
+	var tool_order = [Tool.HOE, Tool.WATER, Tool.SHOVEL]
+	var index = tool_order.find(selected_tool)
+	var next_index = (index + 1) % tool_order.size()
+	select_tool(tool_order[next_index])
+
+func select_previous_tool() -> void:
+	var tool_order = [Tool.HOE, Tool.WATER, Tool.SHOVEL]
+	var index = tool_order.find(selected_tool)
+	var prev_index = (index - 1 + tool_order.size()) % tool_order.size()
+	select_tool(tool_order[prev_index])
