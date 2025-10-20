@@ -101,6 +101,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			selected_seed_type
 		)
 
+	if event is InputEventMouseMotion:
+		if selected_tool == Tool.NONE:
+			return
+		field_root.call("handle_mouse_movement",
+			get_viewport().get_mouse_position(),
+		)
+
 	# Hotkeys for tools (1,2,3)
 	if event is InputEventKey and event.pressed:
 		match event.keycode:
