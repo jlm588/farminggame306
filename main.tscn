@@ -1,6 +1,7 @@
-[gd_scene load_steps=15 format=3 uid="uid://blbwu7v1mwrt8"]
+[gd_scene load_steps=16 format=3 uid="uid://blbwu7v1mwrt8"]
 
 [ext_resource type="Script" uid="uid://jqqy43y7iht0" path="res://src/main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://solkxtmrid5u" path="res://src/highlighter.gd" id="2_efxa6"]
 [ext_resource type="Script" uid="uid://c2vxviq8ju5if" path="res://src/field_root.gd" id="2_h2yge"]
 [ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://src/plant_inv.gd" id="3_w48qg"]
 [ext_resource type="Resource" uid="uid://dkm0tblkjephj" path="res://plant/eggplant.tres" id="4_vivmo"]
@@ -170,6 +171,9 @@ script = ExtResource("1_0xm2m")
 [node name="FieldRoot" type="Node2D" parent="."]
 script = ExtResource("2_h2yge")
 plant_inv = Array[ExtResource("3_w48qg")]([ExtResource("4_vivmo"), ExtResource("5_2cqfq")])
+
+[node name="Node2D" type="Node2D" parent="FieldRoot"]
+script = ExtResource("2_efxa6")
 
 [node name="GroundMap" type="TileMap" parent="FieldRoot"]
 tile_set = SubResource("TileSet_ycdy4")

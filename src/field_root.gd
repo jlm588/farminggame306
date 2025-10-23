@@ -26,7 +26,13 @@ var tick_accum := 0.0
 signal money_changed(current: int)
 var money: int = 0
 
+# The coordinates for the highlighted rectangle. -1 means empty
+var rectPosX: float = -1
+var rectPosY: float = -1
+
 func _ready() -> void:
+	# Set a z_index lower than the highlighted rectangle
+	z_index = 0
 	init_field()
 
 
@@ -35,7 +41,6 @@ func _process(delta: float) -> void:
 	if tick_accum >= TICK_INTERVAL:
 		tick_accum = 0.0
 		tick_update()
-
 
 func init_field() -> void:
 	cells.clear()
@@ -110,6 +115,18 @@ func draw_plant(pos: Vector2i, stage_idx: int) -> void:
 	var atlas := p.atlas_per_stage[stage_idx]
 	plant_map.set_cell(0, pos, CROP_SOURCE_ID, atlas)
 
+
+# Record the highlighted rectangle position based on mouse movment
+func handle_mouse_movement(screen_pos: Vector2):
+	var local := ground_map.to_local(screen_pos)
+	var cell_pos  := ground_map.local_to_map(local)
+	if not in_bounds(cell_pos):
+		rectPosX = -1
+		rectPosY = -1
+		return
+	var local_pos := ground_map.map_to_local(cell_pos)
+	rectPosX = local_pos.x - 15 
+	rectPosY = local_pos.y - 15
 
 
 func handle_click(screen_pos: Vector2, tool: int, seed_type: String) -> void:
