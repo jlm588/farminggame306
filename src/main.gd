@@ -100,7 +100,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			selected_tool,
 			selected_seed_type
 		)
-
+	
+	# Call the highlighted rectangle funciton if mouse moves
 	if event is InputEventMouseMotion:
 		if selected_tool == Tool.NONE:
 			return
