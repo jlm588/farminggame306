@@ -5,6 +5,7 @@ func _ready():
 
 func _on_start_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://main.tscn")
+	AudioEffect
 
 func _on_option_button_pressed() -> void:
 	# fahad puts option menu here
