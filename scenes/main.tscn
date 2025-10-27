@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://blbwu7v1mwrt8"]
+[gd_scene load_steps=17 format=3 uid="uid://blbwu7v1mwrt8"]
 
 [ext_resource type="Script" uid="uid://jqqy43y7iht0" path="res://src/main.gd" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://solkxtmrid5u" path="res://src/highlighter.gd" id="2_efxa6"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://src/plant_inv.gd" id="3_w48qg"]
 [ext_resource type="Resource" uid="uid://dkm0tblkjephj" path="res://plant/eggplant.tres" id="4_vivmo"]
 [ext_resource type="Resource" uid="uid://dfy2o6atwqymv" path="res://plant/tomato.tres" id="5_2cqfq"]
+[ext_resource type="Resource" uid="uid://csxnuvg6ex12p" path="res://plant/lemon.tres" id="5_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://hkj6rom8uqm6" path="res://art/farming_tileset.png" id="6_4c57u"]
 [ext_resource type="Texture2D" uid="uid://2ntw642nblaf" path="res://art/Crop_Spritesheet.png" id="7_efxa6"]
 [ext_resource type="Texture2D" uid="uid://daiufk3lu4vv6" path="res://art/tool_hoe.png" id="8_4c57u"]
@@ -170,7 +171,7 @@ script = ExtResource("1_0xm2m")
 
 [node name="FieldRoot" type="Node2D" parent="."]
 script = ExtResource("2_h2yge")
-plant_inv = Array[ExtResource("3_w48qg")]([ExtResource("4_vivmo"), ExtResource("5_2cqfq")])
+plant_inv = Array[ExtResource("3_w48qg")]([ExtResource("4_vivmo"), ExtResource("5_eb6dy"), ExtResource("5_2cqfq")])
 
 [node name="Node2D" type="Node2D" parent="FieldRoot"]
 script = ExtResource("2_efxa6")
@@ -204,6 +205,10 @@ text = "Eggplant"
 [node name="Seed_Tomato" type="Button" parent="Inventory"]
 layout_mode = 2
 text = "Tomato"
+
+[node name="Seed_Lemon" type="Button" parent="Inventory"]
+layout_mode = 2
+text = "Lemon"
 
 [node name="Tools" type="HBoxContainer" parent="."]
 layout_direction = 2

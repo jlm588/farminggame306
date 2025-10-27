@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlanteInv" load_steps=2 format=3 uid="uid://csxnuvg6ex12p"]
+
+[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://src/plant_inv.gd" id="1_7fb77"]
+
+[resource]
+script = ExtResource("1_7fb77")
+plant_name = "Lemon"
+atlas_per_stage = Array[Vector2i]([Vector2i(10, 3), Vector2i(8, 3), Vector2i(7, 3), Vector2i(6, 3)])
+ticks_per_stage = Array[int]([4, 4, 4])
+harvest_value = 5
+metadata/_custom_type_script = "uid://dstu2fwykfdj7"

@@ -11,7 +11,9 @@ enum Tool { NONE, HOE, WATER, SHOVEL }
 @onready var tool_shovel = $Tools/Tool_Shovel
 
 @onready var eggplant_btn = $Inventory/Seed_Eggplant
+@onready var lemon_btn = $Inventory/Seed_Lemon
 @onready var tomato_btn = $Inventory/Seed_Tomato
+
 
 # Cursor icons 
 const CURSOR_ICONS = {
@@ -38,7 +40,9 @@ func _ready() -> void:
 
 	# Seed buttons
 	eggplant_btn.pressed.connect(func(): selected_seed_type = "Eggplant")
+	lemon_btn.pressed.connect(func(): selected_seed_type = "Lemon")
 	tomato_btn.pressed.connect(func(): selected_seed_type = "Tomato")
+	
 
 	# Start with default tool
 	select_tool(Tool.SHOVEL)
