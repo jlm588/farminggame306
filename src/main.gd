@@ -4,7 +4,7 @@ enum Tool { NONE, HOE, WATER, SHOVEL }
 
 @onready var field_root = $FieldRoot
 @onready var seed_bag = $Inventory
-@onready var money_label = $HUD/MoneyLabel
+@onready var money_label = $HUD/MarginContainer/MoneyLabel
 
 @onready var tool_hoe = $Tools/Tool_Hoe
 @onready var tool_water = $Tools/Tool_Water

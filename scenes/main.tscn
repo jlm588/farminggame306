@@ -13,25 +13,16 @@
 [ext_resource type="Texture2D" uid="uid://bendh5twpi3g" path="res://art/tool_water.png" id="9_efxa6"]
 [ext_resource type="Texture2D" uid="uid://cp5qekqjaw1sw" path="res://art/tool_shovel.png" id="10_dg77c"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dg77c"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eb6dy"]
 texture = ExtResource("6_4c57u")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
-3:0/0 = 0
-4:0/0 = 0
-5:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-5:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_ycdy4"]
 tile_size = Vector2i(32, 32)
-sources/0 = SubResource("TileSetAtlasSource_dg77c")
+sources/0 = SubResource("TileSetAtlasSource_eb6dy")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w48qg"]
 texture = ExtResource("7_efxa6")
@@ -246,12 +237,21 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
 grow_horizontal = 0
 
-[node name="MoneyLabel" type="Label" parent="HUD"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="MarginContainer" type="MarginContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -45.0
+offset_bottom = 45.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
+
+[node name="MoneyLabel" type="Label" parent="HUD/MarginContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
 text = "$ 0"
+horizontal_alignment = 2
