@@ -3,16 +3,13 @@ extends Control
 enum Tool { NONE, HOE, WATER, SHOVEL }
 
 @onready var field_root = $FieldRoot
-@onready var seed_bag = $Inventory
+@onready var seed_bag: SeedBag = $SeedBag
 @onready var money_label = $HUD/MarginContainer/MoneyLabel
 
 @onready var tool_hoe = $Tools/Tool_Hoe
 @onready var tool_water = $Tools/Tool_Water
 @onready var tool_shovel = $Tools/Tool_Shovel
 
-@onready var eggplant_btn = $Inventory/Seed_Eggplant
-@onready var lemon_btn = $Inventory/Seed_Lemon
-@onready var tomato_btn = $Inventory/Seed_Tomato
 
 
 # Cursor icons 
@@ -27,11 +24,10 @@ var selected_seed_type: String = ""
 
 
 func _ready() -> void:
-
-	hide_seed_bag()
+	seed_bag.hide()
+	selected_seed_type = ""
 	update_money(field_root.money if "money" in field_root else 0)
 	field_root.money_changed.connect(update_money)
-
 
 	# Tool button signals
 	tool_hoe.pressed.connect(func(): select_tool(Tool.HOE))
@@ -39,13 +35,13 @@ func _ready() -> void:
 	tool_shovel.pressed.connect(func(): select_tool(Tool.SHOVEL))
 
 	# Seed buttons
-	eggplant_btn.pressed.connect(func(): selected_seed_type = "Eggplant")
-	lemon_btn.pressed.connect(func(): selected_seed_type = "Lemon")
-	tomato_btn.pressed.connect(func(): selected_seed_type = "Tomato")
-	
+	seed_bag.seed_selected.connect(func(seed_name: String): selected_seed_type = seed_name)
+
 
 	# Start with default tool
 	select_tool(Tool.SHOVEL)
+	
+
 
 
 
@@ -74,19 +70,13 @@ func select_tool(tool: Tool) -> void:
 
 		
 	# Seed bag visible only for shovel
-	seed_bag.visible = (tool == Tool.SHOVEL)
-	if tool != Tool.SHOVEL:
-		selected_seed_type = ""
+	if tool == Tool.SHOVEL:
+		seed_bag.show()
+	else:
+		seed_bag.hide()
 
 
 
-# Seed bag helper functions
-func hide_seed_bag() -> void:
-	seed_bag.visible = false
-	selected_seed_type = "" 
-
-func show_seed_bag() -> void:
-	seed_bag.visible = true
 
 # Money display
 func update_money(current: int) -> void:
@@ -122,9 +112,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			
 	# Add inside _unhandled_input
 	if event is InputEventMouseButton and event.pressed:
-		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			select_next_tool()
-		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			select_previous_tool()
 
 func select_next_tool() -> void:
