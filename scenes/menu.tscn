@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://yjtuygbdvcjv"]
+[gd_scene load_steps=4 format=3 uid="uid://yjtuygbdvcjv"]
 
 [ext_resource type="Script" uid="uid://dvd2xngtax26s" path="res://src/menu.gd" id="1_lti8b"]
+[ext_resource type="AudioStream" uid="uid://dciurrda16yu6" path="res://sfx/click.mp3" id="2_vjb58"]
+[ext_resource type="AudioStream" uid="uid://d0iujk64vwo1c" path="res://sfx/backgroundnoise.mp3" id="3_con2f"]
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -42,8 +44,6 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "Start"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CenterContainer/VBoxContainer/StartButton"]
-
 [node name="OptionButton" type="Button" parent="CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -57,6 +57,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "Quit"
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_vjb58")
+
+[node name="BackgroundNoise" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_con2f")
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/OptionButton" to="." method="_on_option_button_pressed"]

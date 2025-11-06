@@ -43,10 +43,10 @@ func _ready() -> void:
 	
 
 
-
-
 # Tool selection logic
 func select_tool(tool: Tool) -> void:
+	#Audio played
+	$Switchingtool.play()
 	selected_tool = tool
 
 	# Reset highlights and scale
@@ -76,8 +76,6 @@ func select_tool(tool: Tool) -> void:
 		seed_bag.hide()
 
 
-
-
 # Money display
 func update_money(current: int) -> void:
 	if money_label:
@@ -85,6 +83,7 @@ func update_money(current: int) -> void:
 
 # Input handling
 func _unhandled_input(event: InputEvent) -> void:
+
 	# Mouse click for tools/seeds
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if selected_tool == Tool.NONE:
@@ -110,6 +109,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_2: select_tool(Tool.WATER)
 			KEY_3: select_tool(Tool.SHOVEL)
 			
+		
 	# Add inside _unhandled_input
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
@@ -118,12 +118,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			select_previous_tool()
 
 func select_next_tool() -> void:
+	#audio play
+	$Switchingtool.play()
 	var tool_order = [Tool.HOE, Tool.WATER, Tool.SHOVEL]
 	var index = tool_order.find(selected_tool)
 	var next_index = (index + 1) % tool_order.size()
 	select_tool(tool_order[next_index])
 
 func select_previous_tool() -> void:
+	#audio play
+	$Switchingtool.play()
 	var tool_order = [Tool.HOE, Tool.WATER, Tool.SHOVEL]
 	var index = tool_order.find(selected_tool)
 	var prev_index = (index - 1 + tool_order.size()) % tool_order.size()

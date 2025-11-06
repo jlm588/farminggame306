@@ -1,4 +1,3 @@
-
 extends Node2D
 
 enum Soil  { GRASS, DRY, WET }
@@ -84,6 +83,9 @@ func tick_update() -> void:
 					if c.stage_ticks >= need:
 						c.stage_idx += 1
 						c.stage_ticks = 0
+						# check if c is a fully grown plant to play plantgrown audio
+						if p and c.stage_idx == p.atlas_per_stage.size() - 1:
+							$Plantgrown.play()
 						draw_plant(pos, c.stage_idx)
 		cells[pos] = c
 		
@@ -152,6 +154,8 @@ func apply_hoe(pos: Vector2i, cell: CellData) -> void:
 		cell.soil = Soil.DRY
 		cell.saturation = 0
 		draw_ground(pos, Soil.DRY)
+		# audio
+		$Ploptile.play()
 		return
 	if cell.has_seed:
 		var p := get_plant_by_name(cell.seed_type)

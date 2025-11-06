@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://blbwu7v1mwrt8"]
+[gd_scene load_steps=21 format=3 uid="uid://blbwu7v1mwrt8"]
 
 [ext_resource type="Script" uid="uid://jqqy43y7iht0" path="res://src/main.gd" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://solkxtmrid5u" path="res://src/highlighter.gd" id="2_efxa6"]
@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://bendh5twpi3g" path="res://art/tool_water.png" id="9_efxa6"]
 [ext_resource type="Texture2D" uid="uid://cp5qekqjaw1sw" path="res://art/tool_shovel.png" id="10_dg77c"]
 [ext_resource type="PackedScene" uid="uid://c76jw22x116ui" path="res://scenes/seedBag.tscn" id="13_trceg"]
+[ext_resource type="AudioStream" uid="uid://f6q5pct0s7xe" path="res://sfx/ploptile.mp3" id="14_jbj1t"]
+[ext_resource type="AudioStream" uid="uid://c1law74dic6d0" path="res://sfx/switchingtool.mp3" id="15_muem4"]
+[ext_resource type="AudioStream" uid="uid://bfsuwghfiimaf" path="res://sfx/plantgrown.mp3" id="16_dp3eg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eb6dy"]
 texture = ExtResource("6_4c57u")
@@ -177,6 +180,9 @@ scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_vivmo")
 format = 2
 
+[node name="Ploptile" type="AudioStreamPlayer" parent="FieldRoot"]
+stream = ExtResource("14_jbj1t")
+
 [node name="Tools" type="HBoxContainer" parent="."]
 layout_direction = 2
 layout_mode = 1
@@ -242,3 +248,9 @@ offset_left = -270.0
 offset_top = -161.0
 offset_bottom = 161.0
 grow_horizontal = 0
+
+[node name="Switchingtool" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_muem4")
+
+[node name="Plantgrown" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_dp3eg")
