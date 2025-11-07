@@ -28,6 +28,9 @@ var selected_seed_type: String = ""
 
 
 func _ready() -> void:
+	# play background audio
+	$BackgroundNoise.play()
+	
 	seed_bag.hide()
 	selected_seed_type = ""
 	update_money(field_root.money if "money" in field_root else 0)
@@ -44,7 +47,9 @@ func _ready() -> void:
 
 	# Start with default tool
 	select_tool(Tool.SHOVEL)
-	
+	if pause_btn.pressed:
+			if first:
+				$MenuOpen.play()
 	pause_btn.pressed.connect(_toggle_pause)
 	pause_menu.resume_requested.connect(_resume_game)
 	pause_menu.options_requested.connect(_open_options_from_pause)
@@ -86,7 +91,6 @@ func select_tool(tool: Tool) -> void:
 		seed_bag.hide()
 
 func _toggle_pause() -> void:
-	$Click.play()
 	if get_tree().paused:
 		_resume_game()
 	else:
@@ -100,6 +104,7 @@ func _pause_game() -> void:
 func _resume_game() -> void:
 	pause_menu.close()
 	get_tree().paused = false
+	$MenuClose.play()
 
 func _open_options_from_pause() -> void:
 	pause_menu.hide()

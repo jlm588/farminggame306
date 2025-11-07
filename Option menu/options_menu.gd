@@ -5,7 +5,6 @@ func _ready():
 	$AudioOptions/VBoxContainer/MasterSlider.value = db_to_linear(AudioServer.get_bus_volume_db(0))
 	$AudioOptions/VBoxContainer/SFXSlider.value = db_to_linear(AudioServer.get_bus_volume_db(1))
 	$AudioOptions/VBoxContainer/MusicSlider.value = db_to_linear(AudioServer.get_bus_volume_db(2))
-
 	
 	if has_node("SFXPlayer"):
 		$SFXPlayer.play()
