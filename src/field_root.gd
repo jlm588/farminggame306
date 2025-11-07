@@ -170,6 +170,8 @@ func apply_water(pos: Vector2i, cell: CellData) -> void:
 		cell.saturation = min(cell.saturation + water_add, cell.saturation_max)
 		if cell.saturation > 0:
 			cell.soil = CellData.Soil.WET
+		# audio
+		$Plantwater.play()
 		draw_ground(pos, cell.soil)
 
 func apply_shovel(pos: Vector2i, cell: CellData, seed_type: String) -> void:
@@ -188,6 +190,8 @@ func apply_shovel(pos: Vector2i, cell: CellData, seed_type: String) -> void:
 	cell.stage_ticks = 0
 	cell.ripe_value = p.harvest_value
 	draw_plant(pos, cell.stage_idx)
+	# audio
+	$Ploptile.play()
 
 func harvest(pos: Vector2i, cell: CellData) -> void:
 	money += cell.ripe_value
@@ -198,6 +202,7 @@ func harvest(pos: Vector2i, cell: CellData) -> void:
 	cell.stage_ticks = 0
 	cell.ripe_value = 0
 	draw_plant(pos, -1)
+	$Harvest.play()
 
 
 func in_bounds(p: Vector2i) -> bool:

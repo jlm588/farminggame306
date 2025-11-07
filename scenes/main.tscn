@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://blbwu7v1mwrt8"]
+[gd_scene load_steps=23 format=3 uid="uid://blbwu7v1mwrt8"]
 
 [ext_resource type="Script" uid="uid://jqqy43y7iht0" path="res://src/main.gd" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://solkxtmrid5u" path="res://src/highlighter.gd" id="2_efxa6"]
@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://daiufk3lu4vv6" path="res://art/tool_hoe.png" id="8_4c57u"]
 [ext_resource type="Texture2D" uid="uid://bendh5twpi3g" path="res://art/tool_water.png" id="9_efxa6"]
 [ext_resource type="Texture2D" uid="uid://cp5qekqjaw1sw" path="res://art/tool_shovel.png" id="10_dg77c"]
+[ext_resource type="AudioStream" uid="uid://vvfi0lqtravh" path="res://sfx/harvest.mp3" id="12_muem4"]
+[ext_resource type="AudioStream" uid="uid://b6lag3sfdiakg" path="res://sfx/plantwater.mp3" id="13_dp3eg"]
 [ext_resource type="PackedScene" uid="uid://c76jw22x116ui" path="res://scenes/seedBag.tscn" id="13_trceg"]
 [ext_resource type="AudioStream" uid="uid://f6q5pct0s7xe" path="res://sfx/ploptile.mp3" id="14_jbj1t"]
 [ext_resource type="AudioStream" uid="uid://c1law74dic6d0" path="res://sfx/switchingtool.mp3" id="15_muem4"]
@@ -183,6 +185,15 @@ format = 2
 [node name="Ploptile" type="AudioStreamPlayer" parent="FieldRoot"]
 stream = ExtResource("14_jbj1t")
 
+[node name="Plantgrown" type="AudioStreamPlayer" parent="FieldRoot"]
+stream = ExtResource("16_dp3eg")
+
+[node name="Harvest" type="AudioStreamPlayer" parent="FieldRoot"]
+stream = ExtResource("12_muem4")
+
+[node name="Plantwater" type="AudioStreamPlayer" parent="FieldRoot"]
+stream = ExtResource("13_dp3eg")
+
 [node name="Tools" type="HBoxContainer" parent="."]
 layout_direction = 2
 layout_mode = 1
@@ -251,6 +262,3 @@ grow_horizontal = 0
 
 [node name="Switchingtool" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("15_muem4")
-
-[node name="Plantgrown" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("16_dp3eg")

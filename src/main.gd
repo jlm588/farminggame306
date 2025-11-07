@@ -10,6 +10,8 @@ enum Tool { NONE, HOE, WATER, SHOVEL }
 @onready var tool_water = $Tools/Tool_Water
 @onready var tool_shovel = $Tools/Tool_Shovel
 
+var first = true
+
 
 
 # Cursor icons 
@@ -46,7 +48,10 @@ func _ready() -> void:
 # Tool selection logic
 func select_tool(tool: Tool) -> void:
 	#Audio played
-	$Switchingtool.play()
+	if first:
+		first = false
+	else:
+		$Switchingtool.play()
 	selected_tool = tool
 
 	# Reset highlights and scale
