@@ -298,9 +298,11 @@ bus = &"SFX"
 
 [node name="MenuClose" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("21_jscy8")
+bus = &"SFX"
 
 [node name="MenuOpen" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("22_pm3ni")
+bus = &"SFX"
 
 [node name="BackgroundNoise" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("23_pm3ni")

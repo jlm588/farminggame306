@@ -98,6 +98,7 @@ func _toggle_pause() -> void:
 
 func _pause_game() -> void:
 	get_tree().paused = true
+	$MenuOpen.play()
 	pause_menu.open()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE) 
 
@@ -108,11 +109,13 @@ func _resume_game() -> void:
 
 func _open_options_from_pause() -> void:
 	pause_menu.hide()
+	$MenuOpen.play()
 	var opt: OptionsMenu = OptionsScene.instantiate()
 	opt.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	add_child(opt)   
 	opt.z_index = 999             
 	opt.closed.connect(func(_applied: bool):
+		$MenuClose.play()
 		opt.queue_free()
 		pause_menu.open()
 	)
