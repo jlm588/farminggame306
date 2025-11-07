@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://ddy82hxvmpgyf"]
 
-[ext_resource type="Script" uid="uid://bqjsj7g25etrh" path="res://src/options.gd" id="1_uogt6"]
+[ext_resource type="Script" uid="uid://bqjsj7g25etrh" path="res://src/options.gd" id="1_16aao"]
 [ext_resource type="AudioStream" uid="uid://dciurrda16yu6" path="res://sfx/click.mp3" id="2_16aao"]
 
 [node name="OptionsMenu" type="Control"]
@@ -12,7 +12,7 @@ offset_left = -3.0
 offset_right = -3.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_uogt6")
+script = ExtResource("1_16aao")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -85,3 +85,4 @@ bus = &"SFX"
 [connection signal="value_changed" from="CenterContainer/VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
 [connection signal="mouse_exited" from="CenterContainer/VBoxContainer/MusicSlider" to="." method="_on_music_slider_mouse_exited"]
 [connection signal="value_changed" from="CenterContainer/VBoxContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/confirm" to="." method="_on_confirm_pressed"]

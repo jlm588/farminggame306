@@ -14,7 +14,6 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	_load_from_buses()
 
-
 	sfx.value_changed.connect(func(v):
 		AudioServer.set_bus_volume_db(AudioServer.get_bus_index(BUS_SFX), linear_to_db(v))
 	)

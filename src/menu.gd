@@ -12,10 +12,16 @@ func _on_start_button_pressed() -> void:
 
 func _on_option_button_pressed() -> void:
 	$Click.play()
+	
 	var opt := OptionsScene.instantiate()
-	get_tree().change_scene_to_file("res://scenes/Option.tscn")
+	opt.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	add_child(opt)  
+	opt.z_index = 999             
+	opt.closed.connect(func(_applied: bool):
+		opt.queue_free()
+	)
 
 func _on_quit_button_pressed() -> void:
 	$Click.play()
 	get_tree().quit()
+	
