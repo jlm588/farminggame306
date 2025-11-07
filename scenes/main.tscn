@@ -213,16 +213,19 @@ theme_override_constants/separation = 12
 [node name="Tool_Hoe" type="Button" parent="Tools"]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
+focus_mode = 0
 text = "Hoe"
 icon = ExtResource("8_4c57u")
 
 [node name="Tool_Water" type="Button" parent="Tools"]
 layout_mode = 2
+focus_mode = 0
 text = "Water"
 icon = ExtResource("9_efxa6")
 
 [node name="Tool_Shovel" type="Button" parent="Tools"]
 layout_mode = 2
+focus_mode = 0
 text = "Shovel"
 icon = ExtResource("10_dg77c")
 
