@@ -1,7 +1,29 @@
 [gd_scene load_steps=3 format=3 uid="uid://cnxuc6b355i82"]
 
-[ext_resource type="Script" uid="uid://bqjsj7g25etrh" path="res://Option menu/options_menu.gd" id="1_d3h5y"]
-[ext_resource type="Script" uid="uid://cfbexg8w3v02v" path="res://Option menu/audio_options.gd" id="2_cjvub"]
+[ext_resource type="Script" uid="uid://bqjsj7g25etrh" path="res://Option menu/options_menu.gd" id="1_ubuxt"]
+
+[sub_resource type="GDScript" id="GDScript_ubuxt"]
+script/source = "extends Control
+
+
+
+func _ready():
+	$VBoxContainer/MasterSlider.value = db_to_linear(AudioServer.get_bus_volume_db(0))
+	$VBoxContainer/SFXSlider.value = db_to_linear(AudioServer.get_bus_volume_db(1))
+	$VBoxContainer/MusicSlider.value = db_to_linear(AudioServer.get_bus_volume_db(2))
+	
+
+func _on_music_slider_mouse_exited():
+	release_focus()
+
+
+func _on_sfx_slider_mouse_exited():
+	release_focus()
+
+
+func _on_master_slider_mouse_exited():
+	release_focus()
+"
 
 [node name="OptionsMenu" type="Control"]
 visible = false
@@ -13,13 +35,13 @@ offset_left = -3.0
 offset_right = -3.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_d3h5y")
+script = ExtResource("1_ubuxt")
 
 [node name="AudioOptions" type="Control" parent="."]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("2_cjvub")
+script = SubResource("GDScript_ubuxt")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="AudioOptions"]
 layout_mode = 0

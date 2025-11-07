@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://blbwu7v1mwrt8"]
+[gd_scene load_steps=25 format=3 uid="uid://blbwu7v1mwrt8"]
 
 [ext_resource type="Script" uid="uid://jqqy43y7iht0" path="res://src/main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://c2hxol7jiif5v" path="res://scenes/pause.tscn" id="2_0ld40"]
@@ -19,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://f6q5pct0s7xe" path="res://sfx/ploptile.mp3" id="14_jbj1t"]
 [ext_resource type="AudioStream" uid="uid://c1law74dic6d0" path="res://sfx/switchingtool.mp3" id="15_muem4"]
 [ext_resource type="AudioStream" uid="uid://bfsuwghfiimaf" path="res://sfx/plantgrown.mp3" id="16_dp3eg"]
+[ext_resource type="AudioStream" uid="uid://dciurrda16yu6" path="res://sfx/click.mp3" id="20_gqmmt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eb6dy"]
 texture = ExtResource("6_4c57u")
@@ -185,15 +186,19 @@ format = 2
 
 [node name="Ploptile" type="AudioStreamPlayer" parent="FieldRoot"]
 stream = ExtResource("14_jbj1t")
+bus = &"SFX"
 
 [node name="Plantgrown" type="AudioStreamPlayer" parent="FieldRoot"]
 stream = ExtResource("16_dp3eg")
+bus = &"SFX"
 
 [node name="Harvest" type="AudioStreamPlayer" parent="FieldRoot"]
 stream = ExtResource("12_muem4")
+bus = &"SFX"
 
 [node name="Plantwater" type="AudioStreamPlayer" parent="FieldRoot"]
 stream = ExtResource("13_dp3eg")
+bus = &"SFX"
 
 [node name="Tools" type="HBoxContainer" parent="."]
 layout_direction = 2
@@ -278,7 +283,12 @@ grow_horizontal = 0
 
 [node name="Switchingtool" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("15_muem4")
+bus = &"SFX"
 
 [node name="Pause" parent="." instance=ExtResource("2_0ld40")]
 z_index = 100
 layout_mode = 1
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("20_gqmmt")
+bus = &"SFX"

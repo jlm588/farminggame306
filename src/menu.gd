@@ -1,5 +1,5 @@
 extends Control
-
+var OptionsScene := preload("res://scenes/Option.tscn")
 
 func _ready():
 	$CenterContainer/VBoxContainer/StartButton.grab_focus()
@@ -12,7 +12,8 @@ func _on_start_button_pressed() -> void:
 
 func _on_option_button_pressed() -> void:
 	$Click.play()
-	pass
+	var opt := OptionsScene.instantiate()
+	add_child(opt)  
 
 func _on_quit_button_pressed() -> void:
 	$Click.play()

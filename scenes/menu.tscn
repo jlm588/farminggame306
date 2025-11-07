@@ -60,9 +60,11 @@ text = "Quit"
 
 [node name="Click" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_vjb58")
+bus = &"SFX"
 
 [node name="BackgroundNoise" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_con2f")
+bus = &"Music"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/OptionButton" to="." method="_on_option_button_pressed"]

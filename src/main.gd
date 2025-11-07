@@ -12,6 +12,8 @@ enum Tool { NONE, HOE, WATER, SHOVEL }
 @onready var tool_water = $Tools/Tool_Water
 @onready var tool_shovel = $Tools/Tool_Shovel
 
+var OptionsScene := preload("res://scenes/Option.tscn")
+
 var first = true
 
 # Cursor icons 
@@ -45,6 +47,7 @@ func _ready() -> void:
 	
 	pause_btn.pressed.connect(_toggle_pause)
 	pause_menu.resume_requested.connect(_resume_game)
+	pause_menu.options_requested.connect(_open_options_from_pause)
 	
 
 # Tool selection logic
@@ -83,6 +86,7 @@ func select_tool(tool: Tool) -> void:
 		seed_bag.hide()
 
 func _toggle_pause() -> void:
+	$Click.play()
 	if get_tree().paused:
 		_resume_game()
 	else:
@@ -97,6 +101,16 @@ func _resume_game() -> void:
 	pause_menu.close()
 	get_tree().paused = false
 
+func _open_options_from_pause() -> void:
+	pause_menu.hide()
+	var opt: OptionsMenu = OptionsScene.instantiate()
+	opt.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	add_child(opt)   
+	opt.z_index = 999             
+	opt.closed.connect(func(_applied: bool):
+		opt.queue_free()
+		pause_menu.open()
+	)
 
 # Money display
 func update_money(current: int) -> void:

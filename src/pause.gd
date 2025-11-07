@@ -3,7 +3,6 @@ class_name PauseMenu
 
 signal resume_requested
 signal options_requested
-signal quit_requested
 
 @onready var resume_btn: Button = $CenterContainer/VBoxContainer/ResumeButton
 @onready var options_btn: Button = $CenterContainer/VBoxContainer/OptionButton
