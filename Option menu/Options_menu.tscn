@@ -1,9 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://cnxuc6b355i82"]
 
-[ext_resource type="Script" uid="uid://bkta5xpwxkno5" path="res://Option menu/options_menu.gd" id="1_d3h5y"]
-[ext_resource type="Script" uid="uid://tfs3keuhlban" path="res://Option menu/audio_options.gd" id="2_cjvub"]
+[ext_resource type="Script" uid="uid://bqjsj7g25etrh" path="res://Option menu/options_menu.gd" id="1_d3h5y"]
+[ext_resource type="Script" uid="uid://cfbexg8w3v02v" path="res://Option menu/audio_options.gd" id="2_cjvub"]
 
 [node name="OptionsMenu" type="Control"]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

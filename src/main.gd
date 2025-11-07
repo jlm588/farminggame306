@@ -4,15 +4,15 @@ enum Tool { NONE, HOE, WATER, SHOVEL }
 
 @onready var field_root = $FieldRoot
 @onready var seed_bag: SeedBag = $SeedBag
-@onready var money_label = $HUD/MarginContainer/MoneyLabel
+@onready var money_label = $HUD/MarginContainer/HBoxContainer/MoneyLabel
+@onready var pause_btn = $HUD/MarginContainer/HBoxContainer/PauseButton
+@onready var pause_menu = $Pause
 
 @onready var tool_hoe = $Tools/Tool_Hoe
 @onready var tool_water = $Tools/Tool_Water
 @onready var tool_shovel = $Tools/Tool_Shovel
 
 var first = true
-
-
 
 # Cursor icons 
 const CURSOR_ICONS = {
@@ -43,7 +43,9 @@ func _ready() -> void:
 	# Start with default tool
 	select_tool(Tool.SHOVEL)
 	
-
+	pause_btn.pressed.connect(_toggle_pause)
+	pause_menu.resume_requested.connect(_resume_game)
+	
 
 # Tool selection logic
 func select_tool(tool: Tool) -> void:
@@ -79,6 +81,21 @@ func select_tool(tool: Tool) -> void:
 		seed_bag.show()
 	else:
 		seed_bag.hide()
+
+func _toggle_pause() -> void:
+	if get_tree().paused:
+		_resume_game()
+	else:
+		_pause_game()
+
+func _pause_game() -> void:
+	get_tree().paused = true
+	pause_menu.open()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE) 
+
+func _resume_game() -> void:
+	pause_menu.close()
+	get_tree().paused = false
 
 
 # Money display

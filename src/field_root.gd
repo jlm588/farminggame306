@@ -36,6 +36,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if get_tree().paused:
+		return 
 	tick_accum += delta
 	if tick_accum >= TICK_INTERVAL:
 		tick_accum = 0.0
@@ -120,6 +122,8 @@ func draw_plant(pos: Vector2i, stage_idx: int) -> void:
 
 # Record the highlighted rectangle position based on mouse movment
 func handle_mouse_movement(screen_pos: Vector2):
+	if get_tree().paused:
+		return
 	var local := ground_map.to_local(screen_pos)
 	var cell_pos  := ground_map.local_to_map(local)
 	if not in_bounds(cell_pos):
@@ -132,6 +136,8 @@ func handle_mouse_movement(screen_pos: Vector2):
 
 
 func handle_click(screen_pos: Vector2, tool: int, seed_type: String) -> void:
+	if get_tree().paused:
+		return
 	var local := ground_map.to_local(screen_pos)
 	var cell_pos  := ground_map.local_to_map(local)
 	if not in_bounds(cell_pos):
