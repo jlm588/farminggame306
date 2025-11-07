@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://ddy82hxvmpgyf"]
 
 [ext_resource type="Script" uid="uid://bqjsj7g25etrh" path="res://src/options.gd" id="1_16aao"]
-[ext_resource type="AudioStream" uid="uid://dciurrda16yu6" path="res://sfx/click.mp3" id="2_16aao"]
+[ext_resource type="AudioStream" uid="uid://ci1tedhvcsj7i" path="res://sfx/click3.mp3" id="2_16aao"]
 
 [node name="OptionsMenu" type="Control"]
 layout_mode = 3

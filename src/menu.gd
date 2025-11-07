@@ -14,6 +14,7 @@ func _on_option_button_pressed() -> void:
 	$Click.play()
 	
 	var opt := OptionsScene.instantiate()
+
 	opt.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	add_child(opt)  
 	opt.z_index = 999             

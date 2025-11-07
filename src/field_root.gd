@@ -83,11 +83,10 @@ func tick_update() -> void:
 					c.stage_ticks += 1
 					var need := p.ticks_per_stage[c.stage_idx]
 					if c.stage_ticks >= need:
+						# audio played
+						$Plantgrown.play()
 						c.stage_idx += 1
 						c.stage_ticks = 0
-						# check if c is a fully grown plant to play plantgrown audio
-						if p and c.stage_idx == p.atlas_per_stage.size() - 1:
-							$Plantgrown.play()
 						draw_plant(pos, c.stage_idx)
 		cells[pos] = c
 		
