@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://c2hxol7jiif5v"]
 
-[ext_resource type="Script" path="res://src/pause.gd" id="1_m0klm"]
+[ext_resource type="Script" uid="uid://cl2kcg3mmx81s" path="res://src/pause.gd" id="1_m0klm"]
 [ext_resource type="AudioStream" uid="uid://ci1tedhvcsj7i" path="res://sfx/click3.mp3" id="2_r8yp4"]
 
 [node name="Pause" type="Control"]

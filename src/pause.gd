@@ -28,4 +28,7 @@ func _on_option_button_pressed() -> void:
 
 func _on_quit_button_pressed() -> void:
 	$Click.play()
-	get_tree().quit()
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("location.reload();")
+	else:
+		get_tree().quit()
