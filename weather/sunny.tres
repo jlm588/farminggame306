@@ -7,5 +7,4 @@ script = ExtResource("1_yucum")
 id = &"SUNNY"
 base_weight = 60
 dur_max = 90.0
-dur_mean = 55.0
 metadata/_custom_type_script = "uid://lqc7ggdg81n8"

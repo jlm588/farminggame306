@@ -7,4 +7,5 @@ script = ExtResource("1_1t36l")
 id = &"OVERVAST"
 base_weight = 25
 dur_min = 20.0
+cooldown = 10.0
 metadata/_custom_type_script = "uid://lqc7ggdg81n8"

@@ -3,6 +3,15 @@ extends Node2D
 enum Soil  { GRASS, DRY, WET }
 enum Tool  { NONE, HOE, WATER, SHOVEL }
 
+@export var overcast_evap_period: int = 2  
+@export var overcast_growth_slow_pct: float = 0.10 
+
+@export var windy_seed_mult: float = 1.5    
+
+@export var heatwave_evap_mult: int = 2   
+@export var heatwave_price_mult: float = 1.2     
+
+
 @onready var ground_map: TileMap = $GroundMap
 @onready var plant_map: TileMap = $PlantMap
 
@@ -21,6 +30,8 @@ var cells: Dictionary[Vector2i, CellData] = {}
 @export var water_add: int = 10
 const TICK_INTERVAL := 1.0
 var tick_accum := 0.0
+var _tick_counter: int = 0
+
 @export var rain_water_add: int = 2
 
 signal money_changed(current: int)
@@ -29,6 +40,7 @@ var money: int = 0
 # The coordinates for the highlighted rectangle. -1 means empty
 var rectPosX: float = -1
 var rectPosY: float = -1
+
 
 func _ready() -> void:
 	# Set a z_index lower than the highlighted rectangle
@@ -69,37 +81,54 @@ func init_field() -> void:
 			draw_ground(pos, Soil.GRASS)
 			draw_plant(pos, -1)
 
-
 func tick_update() -> void:
-	var raining := WeatherManager.current() == "RAIN"
+	_tick_counter += 1
+
+	var current_weather := WeatherManager.current()
+	var raining   := current_weather == "RAIN"
+	var overcast  := current_weather == "OVERCAST"
+	var windy     := current_weather == "WINDY"    
+	var heatwave  := current_weather == "HEATWAVE"
+
+	# check overcast
+	var overcast_evap_this_tick := true
+	if overcast:
+		overcast_evap_this_tick = (_tick_counter % max(1, overcast_evap_period) == 0)
+
 	for pos in cells.keys():
 		var c: CellData = cells[pos]
 		if raining:
 			_water_cell(pos, c, rain_water_add)
-			
-		# Manage wet to dry
 		if c.soil == Soil.WET:
-			if c.saturation > 0:
-				c.saturation -= 1
-			if c.saturation <= 0:
-				c.saturation = 0
-				c.soil = Soil.DRY
-				
-				draw_ground(pos, Soil.DRY)
-		# Manange growth 
+			var do_evaporate := true
+			if overcast and not overcast_evap_this_tick:
+				do_evaporate = false  
+			if do_evaporate:
+				var evap_amount := 1
+				if heatwave:
+					evap_amount = max(1, heatwave_evap_mult)
+				if c.saturation > 0:
+					c.saturation = max(0, c.saturation - evap_amount)
+				if c.saturation <= 0:
+					c.saturation = 0
+					c.soil = Soil.DRY
+					draw_ground(pos, Soil.DRY)
 		if c.has_seed and c.stage_idx >= 0:
 			var p := get_plant_by_name(c.seed_type)
-			var last_idx := p.atlas_per_stage.size() - 1
-			if c.soil == Soil.WET and c.stage_idx < last_idx:
+			if p:
+				var last_idx := p.atlas_per_stage.size() - 1
+				if c.soil == Soil.WET and c.stage_idx < last_idx:
 					c.stage_ticks += 1
 					var need := p.ticks_per_stage[c.stage_idx]
+					if overcast:
+						need = int(ceil(float(need) * (1.0 + max(0.0, overcast_growth_slow_pct))))
 					if c.stage_ticks >= need:
-						# audio played
 						$Plantgrown.play()
 						c.stage_idx += 1
 						c.stage_ticks = 0
 						draw_plant(pos, c.stage_idx)
 		cells[pos] = c
+
 		
 
 func get_plant_by_name(plant_name: String) -> PlanteInv:
@@ -206,13 +235,24 @@ func apply_shovel(pos: Vector2i, cell: CellData, seed_type: String) -> void:
 	$Ploptile.play()
 
 func harvest(pos: Vector2i, cell: CellData) -> void:
-	money += cell.ripe_value
+	var current_weather := WeatherManager.current()
+	var windy := current_weather == "WINDY"
+	var heatwave := current_weather == "HEATWAVE"
+	var value := cell.ripe_value
+	if heatwave:
+		value = int(round(float(value) * max(0.0, heatwave_price_mult)))
+
+	money += value
 	money_changed.emit(money)
+
 	var seed_name := cell.seed_type
 	var p := get_plant_by_name(seed_name)
 	if p != null:
 		var rng := RandomNumberGenerator.new(); rng.randomize()
-		if rng.randf() < p.seed_drop_chance:
+		var drop := p.seed_drop_chance
+		if windy:
+			drop = min(1.0, float(drop) * max(0.0, windy_seed_mult))
+		if rng.randf() < drop:
 			SeedInventory.add(seed_name, 1)
 	cell.has_seed = false
 	cell.seed_type = ""
