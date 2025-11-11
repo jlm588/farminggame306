@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://blbwu7v1mwrt8"]
+[gd_scene load_steps=35 format=3 uid="uid://blbwu7v1mwrt8"]
 
 [ext_resource type="Script" uid="uid://jqqy43y7iht0" path="res://src/main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://c2hxol7jiif5v" path="res://scenes/pause.tscn" id="2_0ld40"]
@@ -10,9 +10,15 @@
 [ext_resource type="Resource" uid="uid://csxnuvg6ex12p" path="res://plant/lemon.tres" id="5_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://hkj6rom8uqm6" path="res://art/farming_tileset.png" id="6_4c57u"]
 [ext_resource type="Texture2D" uid="uid://2ntw642nblaf" path="res://art/Crop_Spritesheet.png" id="7_efxa6"]
+[ext_resource type="Resource" uid="uid://bpd1irf4irw5f" path="res://plant/corn.tres" id="7_fv21b"]
 [ext_resource type="Texture2D" uid="uid://daiufk3lu4vv6" path="res://art/tool_hoe.png" id="8_4c57u"]
+[ext_resource type="Resource" uid="uid://b7taa6tx6tbcq" path="res://plant/pear.tres" id="8_tel4y"]
 [ext_resource type="Texture2D" uid="uid://bendh5twpi3g" path="res://art/tool_water.png" id="9_efxa6"]
+[ext_resource type="Resource" uid="uid://b76yvsjn2qada" path="res://plant/grape.tres" id="9_qkpxi"]
+[ext_resource type="Resource" uid="uid://cxqvm2bosqlmb" path="res://plant/potato.tres" id="10_5q0nq"]
 [ext_resource type="Texture2D" uid="uid://cp5qekqjaw1sw" path="res://art/tool_shovel.png" id="10_dg77c"]
+[ext_resource type="Resource" uid="uid://dol7p5hspqd7s" path="res://plant/radish.tres" id="11_dgi5k"]
+[ext_resource type="Resource" uid="uid://b0eq4xnqn5vy7" path="res://plant/cucumber.tres" id="12_j8jky"]
 [ext_resource type="AudioStream" uid="uid://vvfi0lqtravh" path="res://sfx/harvest.mp3" id="12_muem4"]
 [ext_resource type="AudioStream" uid="uid://b6lag3sfdiakg" path="res://sfx/plantwater.mp3" id="13_dp3eg"]
 [ext_resource type="PackedScene" uid="uid://c76jw22x116ui" path="res://scenes/seedBag.tscn" id="13_trceg"]
@@ -174,7 +180,7 @@ script = ExtResource("1_0xm2m")
 
 [node name="FieldRoot" type="Node2D" parent="."]
 script = ExtResource("2_h2yge")
-plant_inv = Array[ExtResource("3_w48qg")]([ExtResource("4_vivmo"), ExtResource("5_eb6dy"), ExtResource("5_2cqfq")])
+plant_inv = Array[ExtResource("3_w48qg")]([ExtResource("4_vivmo"), ExtResource("5_eb6dy"), ExtResource("5_2cqfq"), ExtResource("7_fv21b"), ExtResource("8_tel4y"), ExtResource("9_qkpxi"), ExtResource("10_5q0nq"), ExtResource("11_dgi5k"), ExtResource("12_j8jky")])
 
 [node name="Node2D" type="Node2D" parent="FieldRoot"]
 script = ExtResource("2_efxa6")
@@ -261,6 +267,7 @@ layout_mode = 2
 
 [node name="WeatherLabel" type="Label" parent="HUD/MarginContainer/HBoxContainer"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 
 [node name="Spacer2" type="Control" parent="HUD/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(20, 0)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlanteInv" load_steps=2 format=3 uid="uid://b0eq4xnqn5vy7"]
+
+[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://src/plant_inv.gd" id="1_64cmn"]
+
+[resource]
+script = ExtResource("1_64cmn")
+plant_name = "Cucumber"
+atlas_per_stage = Array[Vector2i]([Vector2i(4, 1), Vector2i(2, 1), Vector2i(1, 1), Vector2i(0, 1)])
+ticks_per_stage = Array[int]([5, 5, 6])
+harvest_value = 20
+seed_cost = 10
+seed_drop_chance = 0.3
+metadata/_custom_type_script = "uid://dstu2fwykfdj7"

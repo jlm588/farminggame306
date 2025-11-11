@@ -32,7 +32,7 @@ func _refresh() -> void:
 		var p_name := p.plant_name
 		var cnt := SeedInventory.get_count(p_name)     
 		var price := p.seed_cost
-		list.add_item("%s  | Qty: %d  | Price: %d" % [p_name, cnt, price])
+		list.add_item("%s  | Quantity: %d  | Price: %d" % [p_name, cnt, price])
 	money_lbl.text = "Money: $%d" % int(field_root.money)
 
 
