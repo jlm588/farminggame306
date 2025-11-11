@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_1t36l")
-id = &"OVERVAST"
+id = &"OVERCAST"
 base_weight = 25
 dur_min = 20.0
 cooldown = 10.0

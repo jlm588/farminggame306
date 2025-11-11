@@ -268,7 +268,7 @@ func in_bounds(p: Vector2i) -> bool:
 
 
 func _on_weather_changed(new_weather: String) -> void:
-	if new_weather == "RAIN":
+	if new_weather == "SUNNY":
 		for pos in cells.keys():
 			var c: CellData = cells[pos]
 			if c.soil == Soil.DRY:
