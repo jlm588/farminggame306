@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c2hxol7jiif5v" path="res://scenes/pause.tscn" id="2_0ld40"]
 [ext_resource type="Script" uid="uid://solkxtmrid5u" path="res://src/highlighter.gd" id="2_efxa6"]
 [ext_resource type="Script" uid="uid://c2vxviq8ju5if" path="res://src/field_root.gd" id="2_h2yge"]
-[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://src/plant_inv.gd" id="3_w48qg"]
+[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://plant/plant_inv.gd" id="3_w48qg"]
 [ext_resource type="Resource" uid="uid://dkm0tblkjephj" path="res://plant/eggplant.tres" id="4_vivmo"]
 [ext_resource type="Resource" uid="uid://dfy2o6atwqymv" path="res://plant/tomato.tres" id="5_2cqfq"]
 [ext_resource type="Resource" uid="uid://csxnuvg6ex12p" path="res://plant/lemon.tres" id="5_eb6dy"]

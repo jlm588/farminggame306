@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PlanteInv" load_steps=2 format=3 uid="uid://dkm0tblkjephj"]
 
-[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://src/plant_inv.gd" id="1_g7bee"]
+[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://plant/plant_inv.gd" id="1_g7bee"]
 
 [resource]
 script = ExtResource("1_g7bee")

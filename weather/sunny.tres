@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeatherDef" load_steps=2 format=3 uid="uid://4a3u18pmhfse"]
+
+[ext_resource type="Script" uid="uid://lqc7ggdg81n8" path="res://weather/weather_def.gd" id="1_yucum"]
+
+[resource]
+script = ExtResource("1_yucum")
+id = &"SUNNY"
+base_weight = 60
+dur_max = 90.0
+dur_mean = 55.0
+metadata/_custom_type_script = "uid://lqc7ggdg81n8"

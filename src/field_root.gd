@@ -21,6 +21,7 @@ var cells: Dictionary[Vector2i, CellData] = {}
 @export var water_add: int = 10
 const TICK_INTERVAL := 1.0
 var tick_accum := 0.0
+@export var rain_water_add: int = 2
 
 signal money_changed(current: int)
 var money: int = 0
@@ -70,8 +71,12 @@ func init_field() -> void:
 
 
 func tick_update() -> void:
+	var raining := WeatherManager.current() == "RAIN"
 	for pos in cells.keys():
 		var c: CellData = cells[pos]
+		if raining:
+			_water_cell(pos, c, rain_water_add)
+			
 		# Manage wet to dry
 		if c.soil == Soil.WET:
 			if c.saturation > 0:
@@ -79,6 +84,7 @@ func tick_update() -> void:
 			if c.saturation <= 0:
 				c.saturation = 0
 				c.soil = Soil.DRY
+				
 				draw_ground(pos, Soil.DRY)
 		# Manange growth 
 		if c.has_seed and c.stage_idx >= 0:
@@ -174,15 +180,9 @@ func apply_hoe(pos: Vector2i, cell: CellData) -> void:
 
 
 func apply_water(pos: Vector2i, cell: CellData) -> void:
-	if cell.soil == CellData.Soil.GRASS:
-		return 
-	if cell.soil == CellData.Soil.DRY or cell.soil == CellData.Soil.WET:
-		cell.saturation = min(cell.saturation + water_add, cell.saturation_max)
-		if cell.saturation > 0:
-			cell.soil = CellData.Soil.WET
-		# audio
-		$Plantwater.play()
-		draw_ground(pos, cell.soil)
+	_water_cell(pos, cell, water_add)
+	$Plantwater.play()
+
 
 func apply_shovel(pos: Vector2i, cell: CellData, seed_type: String) -> void:
 	if seed_type == "":
@@ -245,3 +245,14 @@ func try_spend_money(amount: int) -> bool:
 		money_changed.emit(money)
 		return true
 	return false
+
+func _water_cell(pos: Vector2i, cell: CellData, amount: int) -> void:
+	if cell.soil == CellData.Soil.GRASS:
+		return
+	if cell.soil == CellData.Soil.DRY or cell.soil == CellData.Soil.WET:
+		var before_soil := cell.soil
+		cell.saturation = min(cell.saturation + amount, cell.saturation_max)
+		if cell.saturation > 0:
+			cell.soil = CellData.Soil.WET
+		if cell.soil != before_soil:
+			draw_ground(pos, cell.soil)

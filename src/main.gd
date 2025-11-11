@@ -67,7 +67,7 @@ func _ready() -> void:
 		weather_label.text = "Weather: %s" % id
 	)
 	
-	WeatherManager.force_weather("SUNNY")
+	WeatherManager.force_weather("RAIN")
 
 	
 func show_store() -> void:

@@ -1,0 +1,11 @@
+[gd_scene load_steps=6 format=3 uid="uid://b17snkm5welxg"]
+
+[ext_resource type="Script" uid="uid://b2odftfrdck1c" path="res://src/autoload/WeatherManager.gd" id="1_dqnlm"]
+[ext_resource type="Script" uid="uid://lqc7ggdg81n8" path="res://weather/weather_def.gd" id="2_hu1kl"]
+[ext_resource type="Resource" uid="uid://y0cr07jvlmrt" path="res://weather/rain.tres" id="3_0yb1g"]
+[ext_resource type="Resource" uid="uid://4a3u18pmhfse" path="res://weather/sunny.tres" id="4_eoqn6"]
+[ext_resource type="Resource" uid="uid://cm1jbf7ypiwdx" path="res://weather/overcast.tres" id="5_x1i8f"]
+
+[node name="WeatherManager" type="Node2D"]
+script = ExtResource("1_dqnlm")
+weather_defs = Array[ExtResource("2_hu1kl")]([ExtResource("3_0yb1g"), ExtResource("4_eoqn6"), ExtResource("5_x1i8f")])
