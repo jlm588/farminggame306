@@ -33,7 +33,12 @@ func _ready() -> void:
 	# Set a z_index lower than the highlighted rectangle
 	z_index = 0
 	init_field()
-
+	# init seed amount
+	var names: Array[String] = []
+	for p in plant_inv:
+		names.append(p.plant_name) 
+	SeedInventory.ensure_initialized(names, 5)
+	WeatherManager.weather_changed.connect(_on_weather_changed)
 
 func _process(delta: float) -> void:
 	if get_tree().paused:
@@ -189,6 +194,8 @@ func apply_shovel(pos: Vector2i, cell: CellData, seed_type: String) -> void:
 	var p := get_plant_by_name(seed_type)
 	if p == null:
 		return
+	if not SeedInventory.try_consume_for_plant(seed_type):
+		return
 	cell.has_seed   = true
 	cell.seed_type  = seed_type
 	cell.stage_idx  = 0
@@ -201,6 +208,12 @@ func apply_shovel(pos: Vector2i, cell: CellData, seed_type: String) -> void:
 func harvest(pos: Vector2i, cell: CellData) -> void:
 	money += cell.ripe_value
 	money_changed.emit(money)
+	var seed_name := cell.seed_type
+	var p := get_plant_by_name(seed_name)
+	if p != null:
+		var rng := RandomNumberGenerator.new(); rng.randomize()
+		if rng.randf() < p.seed_drop_chance:
+			SeedInventory.add(seed_name, 1)
 	cell.has_seed = false
 	cell.seed_type = ""
 	cell.stage_idx = -1
@@ -212,3 +225,23 @@ func harvest(pos: Vector2i, cell: CellData) -> void:
 
 func in_bounds(p: Vector2i) -> bool:
 	return p.x >= 0 and p.y >= 0 and p.x < GRID_SIZE and p.y < GRID_SIZE
+
+
+func _on_weather_changed(new_weather: String) -> void:
+	if new_weather == "RAIN":
+		for pos in cells.keys():
+			var c: CellData = cells[pos]
+			if c.soil == Soil.DRY:
+				c.soil = Soil.WET
+				c.saturation = min(c.saturation_max, max(c.saturation, 1))
+				draw_ground(pos, Soil.WET)
+			cells[pos] = c
+
+func try_spend_money(amount: int) -> bool:
+	if amount <= 0:
+		return true
+	if money >= amount:
+		money -= amount
+		money_changed.emit(money)
+		return true
+	return false
