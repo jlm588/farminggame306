@@ -1,3 +1,4 @@
+class_name Store
 extends Control
 
 @export var field_root_path: NodePath 
@@ -19,21 +20,18 @@ func _ready() -> void:
 	buy5.pressed.connect(func(): _buy_selected(5))
 	close_btn.pressed.connect(func(): visible = false)
 	
-	if field_root and field_root.has_signal("money_changed"):
-		field_root.money_changed.connect(func(_c:int): _refresh())
+	MoneyManager.money_changed.connect(func(_c:int): _refresh())
 
 	SeedInventory.seeds_changed.connect(_refresh)
 
 func _refresh() -> void:
 	list.clear()
-	if not field_root:
-		return
 	for p: PlanteInv in field_root.plant_inv:
 		var p_name := p.plant_name
-		var cnt := SeedInventory.get_count(p_name)     
+		var cnt := SeedInventory.get_count(p_name)
 		var price := p.seed_cost
 		list.add_item("%s  | Quantity: %d  | Price: %d" % [p_name, cnt, price])
-	money_lbl.text = "Money: $%d" % int(field_root.money)
+	money_lbl.text = "Money: $%d" % MoneyManager.current()
 
 
 func _selected_plant() -> PlanteInv:
@@ -48,7 +46,7 @@ func _buy_selected(amount: int) -> void:
 	if p == null:
 		return
 	var price := p.seed_cost * amount
-	if field_root.call("try_spend_money", price):
+	if MoneyManager.try_spend(price):
 		SeedInventory.add(p.plant_name, amount)
 		_refresh()
 	else:

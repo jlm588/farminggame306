@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 SeedInventory="*res://src/autoload/SeedInventory.gd"
 WeatherManager="*res://scenes/weather_manager.tscn"
+MoneyManager="*res://src/autoload/MoneyManager.gd"
+WeatherRule="*res://src/autoload/WeatherRule.gd"
 
 [editor_plugins]
 

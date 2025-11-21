@@ -1,3 +1,4 @@
+class_name Main
 extends Control
 
 enum Tool { NONE, HOE, WATER, SHOVEL }
@@ -37,8 +38,9 @@ func _ready() -> void:
 	
 	seed_bag.hide()
 	selected_seed_type = ""
-	update_money(field_root.money if "money" in field_root else 0)
-	field_root.money_changed.connect(update_money)
+	
+	update_money(MoneyManager.current())
+	MoneyManager.money_changed.connect(update_money)
 
 	# Tool button signals
 	tool_hoe.pressed.connect(func(): select_tool(Tool.HOE))
@@ -67,7 +69,7 @@ func _ready() -> void:
 		weather_label.text = "Weather: %s" % id
 	)
 	
-	WeatherManager.force_weather("RAIN")
+	WeatherManager.force_weather("SUNNY")
 
 	
 func show_store() -> void:

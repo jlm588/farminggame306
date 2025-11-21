@@ -180,7 +180,16 @@ script = ExtResource("1_0xm2m")
 
 [node name="FieldRoot" type="Node2D" parent="."]
 script = ExtResource("2_h2yge")
+overcast_evap_period = null
+overcast_growth_slow_pct = null
+windy_seed_mult = null
+heatwave_evap_mult = null
+heatwave_price_mult = null
+GROUND_SOURCE_ID = null
+CROP_SOURCE_ID = null
 plant_inv = Array[ExtResource("3_w48qg")]([ExtResource("4_vivmo"), ExtResource("5_eb6dy"), ExtResource("5_2cqfq"), ExtResource("7_fv21b"), ExtResource("8_tel4y"), ExtResource("9_qkpxi"), ExtResource("10_5q0nq"), ExtResource("11_dgi5k"), ExtResource("12_j8jky")])
+water_add = null
+rain_water_add = null
 
 [node name="Node2D" type="Node2D" parent="FieldRoot"]
 script = ExtResource("2_efxa6")
