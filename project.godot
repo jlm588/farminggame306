@@ -15,6 +15,14 @@ run/main_scene="res://scenes/menu.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SeedInventory="*res://src/autoload/SeedInventory.gd"
+WeatherManager="*res://scenes/weather_manager.tscn"
+MoneyManager="*res://src/autoload/MoneyManager.gd"
+WeatherRule="*res://src/autoload/WeatherRule.gd"
+CropDb="*res://scenes/crop_db.tscn"
+
 [editor_plugins]
 
 enabled=PackedStringArray()

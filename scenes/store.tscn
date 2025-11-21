@@ -1,0 +1,97 @@
+[gd_scene load_steps=2 format=3 uid="uid://d4i5mg7iyebkg"]
+
+[ext_resource type="Script" uid="uid://ciobvkl1s4s3n" path="res://src/store.gd" id="1_jmp1n"]
+
+[node name="Store" type="Control"]
+z_index = 800
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jmp1n")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MoneyLabel" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 519.0
+offset_right = 976.0
+offset_bottom = 542.0
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Panel"]
+custom_minimum_size = Vector2(800, 800)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/CenterContainer"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Store"
+horizontal_alignment = 1
+
+[node name="Control4" type="Control" parent="Panel/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="List" type="ItemList" parent="Panel/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+max_text_lines = 9
+
+[node name="Control" type="Control" parent="Panel/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="Panel/CenterContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="Panel/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/CenterContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Buy1" type="Button" parent="Panel/CenterContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Buy  1"
+
+[node name="Control2" type="Control" parent="Panel/CenterContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="Buy5" type="Button" parent="Panel/CenterContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Buy 5"
+
+[node name="Control3" type="Control" parent="Panel/CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="CloseBtn" type="Button" parent="Panel/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Close"

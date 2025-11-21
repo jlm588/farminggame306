@@ -1,3 +1,4 @@
+class_name FieldRoot
 extends Node2D
 
 enum Soil  { GRASS, DRY, WET }
@@ -13,7 +14,6 @@ const ATLAS_DRY := Vector2i(1, 0)
 const ATLAS_WET:= Vector2i(2, 0)
 
 @export var CROP_SOURCE_ID: int = 1
-@export var plant_inv: Array[PlanteInv] = []
 
 const GRID_SIZE := 10
 var cells: Dictionary[Vector2i, CellData] = {}
@@ -21,19 +21,23 @@ var cells: Dictionary[Vector2i, CellData] = {}
 @export var water_add: int = 10
 const TICK_INTERVAL := 1.0
 var tick_accum := 0.0
+var _tick_counter: int = 0
 
-signal money_changed(current: int)
-var money: int = 0
+@export var rain_water_add: int = 2
 
 # The coordinates for the highlighted rectangle. -1 means empty
 var rectPosX: float = -1
 var rectPosY: float = -1
 
+
 func _ready() -> void:
-	# Set a z_index lower than the highlighted rectangle
 	z_index = 0
 	init_field()
-
+	# init seed amount
+	var names: Array[String] = []
+	for p in CropDb.plant_inv:
+		names.append(p.plant_name)
+	SeedInventory.ensure_initialized(names, 5)
 
 func _process(delta: float) -> void:
 	if get_tree().paused:
@@ -51,51 +55,51 @@ func init_field() -> void:
 		for x in GRID_SIZE:
 			var pos := Vector2i(x, y)
 			var c := CellData.new()
-			c.soil = Soil.GRASS
-			c.saturation = 0
-			c.saturation_max = 5
-			c.has_seed = false
-			c.seed_type = ""
-			c.stage_idx = -1
-			c.stage_ticks = 0
-			c.ripe_value = 0
+			c.reset()
 			cells[pos] = c
 			draw_ground(pos, Soil.GRASS)
 			draw_plant(pos, -1)
 
-
 func tick_update() -> void:
+	_tick_counter += 1
+	# Read all weather-dependent modifiers from WeatherRules
+	var mods := WeatherRule.get_mods()
+	var evap_every :float = max(1, float(mods.evap_every_n_ticks))
+	var auto_water := int(mods.auto_water_add)
+	var evap_amount :float = max(1, float(mods.evap_amount))
+	var growth_need_mult :float = max(0.0001, float(mods.growth_need_mult))
+	
 	for pos in cells.keys():
 		var c: CellData = cells[pos]
-		# Manage wet to dry
+		# Auto water (RAIN)
+		if auto_water > 0:
+			_water_cell(pos, c, auto_water)
+		# Evaporation: only on certain ticks, and only for WET soil
 		if c.soil == Soil.WET:
-			if c.saturation > 0:
-				c.saturation -= 1
-			if c.saturation <= 0:
-				c.saturation = 0
-				c.soil = Soil.DRY
-				draw_ground(pos, Soil.DRY)
-		# Manange growth 
-		if c.has_seed and c.stage_idx >= 0:
+			var evap_every_i := int(evap_every)
+			var do_evap := (_tick_counter % evap_every_i == 0)
+			if do_evap:
+				var soil_changed := c.evaporate(evap_amount)
+				if soil_changed:
+					draw_ground(pos, c.soil)
+		# Growth: when tile has a seed, is WET, and not at last stage
+		if c.has_seed and c.soil == Soil.WET:
 			var p := get_plant_by_name(c.seed_type)
-			var last_idx := p.atlas_per_stage.size() - 1
-			if c.soil == Soil.WET and c.stage_idx < last_idx:
-					c.stage_ticks += 1
-					var need := p.ticks_per_stage[c.stage_idx]
-					if c.stage_ticks >= need:
-						# audio played
+			if p:
+				var last_idx := p.atlas_per_stage.size() - 1
+
+				if c.stage_idx < last_idx:
+					var base_need := p.ticks_per_stage[c.stage_idx]
+					var need := int(ceil(float(base_need) * growth_need_mult))
+
+					if c.advance_growth(p, need):
 						$Plantgrown.play()
-						c.stage_idx += 1
-						c.stage_ticks = 0
 						draw_plant(pos, c.stage_idx)
 		cells[pos] = c
-		
+
 
 func get_plant_by_name(plant_name: String) -> PlanteInv:
-	for p in plant_inv:
-		if p.plant_name == plant_name:
-			return p
-	return null
+	return CropDb.get_by_name(plant_name)
 	
 func draw_ground(pos: Vector2i, soil: int) -> void:
 	var atlas := ATLAS_GRASS
@@ -169,46 +173,51 @@ func apply_hoe(pos: Vector2i, cell: CellData) -> void:
 
 
 func apply_water(pos: Vector2i, cell: CellData) -> void:
-	if cell.soil == CellData.Soil.GRASS:
-		return 
-	if cell.soil == CellData.Soil.DRY or cell.soil == CellData.Soil.WET:
-		cell.saturation = min(cell.saturation + water_add, cell.saturation_max)
-		if cell.saturation > 0:
-			cell.soil = CellData.Soil.WET
-		# audio
-		$Plantwater.play()
-		draw_ground(pos, cell.soil)
+	_water_cell(pos, cell, water_add)
+	$Plantwater.play()
+
 
 func apply_shovel(pos: Vector2i, cell: CellData, seed_type: String) -> void:
 	if seed_type == "":
 		return
-	if cell.has_seed:
-		return
-	if not (cell.soil == Soil.DRY or cell.soil == Soil.WET):
+	if not cell.can_plant():
 		return
 	var p := get_plant_by_name(seed_type)
 	if p == null:
 		return
-	cell.has_seed   = true
-	cell.seed_type  = seed_type
-	cell.stage_idx  = 0
-	cell.stage_ticks = 0
-	cell.ripe_value = p.harvest_value
+	if not SeedInventory.try_consume_for_plant(seed_type):
+		return
+	cell.plant(seed_type, p.harvest_value)
 	draw_plant(pos, cell.stage_idx)
-	# audio
 	$Ploptile.play()
 
+
 func harvest(pos: Vector2i, cell: CellData) -> void:
-	money += cell.ripe_value
-	money_changed.emit(money)
-	cell.has_seed = false
-	cell.seed_type = ""
-	cell.stage_idx = -1
-	cell.stage_ticks = 0
-	cell.ripe_value = 0
+	var mods := WeatherRule.get_mods()
+	var price_mult :float = max(0.0, float(mods.price_mult))
+	var seed_drop_mult :float = max(0.0, float(mods.seed_drop_mult))
+	# Money
+	var base_value := cell.ripe_value
+	var final_value := int(round(float(base_value) * price_mult))
+	MoneyManager.add(final_value)
+	# Seed drop
+	var seed_name := cell.seed_type
+	var p := get_plant_by_name(seed_name)
+	if p != null:
+		var rng := RandomNumberGenerator.new(); rng.randomize()
+		var drop := float(p.seed_drop_chance) * seed_drop_mult
+		drop = clamp(drop, 0.0, 1.0)
+		if rng.randf() < drop:
+			SeedInventory.add(seed_name, 1)
+	cell.clear_after_harvest()
 	draw_plant(pos, -1)
 	$Harvest.play()
 
 
 func in_bounds(p: Vector2i) -> bool:
 	return p.x >= 0 and p.y >= 0 and p.x < GRID_SIZE and p.y < GRID_SIZE
+
+func _water_cell(pos: Vector2i, cell: CellData, amount: int) -> void:
+	var soil_changed := cell.water(amount)
+	if soil_changed:
+		draw_ground(pos, cell.soil)

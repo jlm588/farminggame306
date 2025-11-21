@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlanteInv" load_steps=2 format=3 uid="uid://cxqvm2bosqlmb"]
+
+[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://plant/plant_inv.gd" id="1_adxmi"]
+
+[resource]
+script = ExtResource("1_adxmi")
+plant_name = "Potato"
+atlas_per_stage = Array[Vector2i]([Vector2i(4, 7), Vector2i(2, 7), Vector2i(1, 7), Vector2i(0, 7)])
+ticks_per_stage = Array[int]([6, 6, 6])
+harvest_value = 24
+seed_cost = 16
+seed_drop_chance = 0.3
+metadata/_custom_type_script = "uid://dstu2fwykfdj7"

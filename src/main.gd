@@ -1,3 +1,4 @@
+class_name Main
 extends Control
 
 enum Tool { NONE, HOE, WATER, SHOVEL }
@@ -7,6 +8,10 @@ enum Tool { NONE, HOE, WATER, SHOVEL }
 @onready var money_label = $HUD/MarginContainer/HBoxContainer/MoneyLabel
 @onready var pause_btn = $HUD/MarginContainer/HBoxContainer/PauseButton
 @onready var pause_menu = $Pause
+@onready var weather_label = $HUD/MarginContainer/HBoxContainer/WeatherLabel
+@onready var store = $Store
+@onready var store_btn = $HUD/MarginContainer/HBoxContainer/StoreButton
+
 
 @onready var tool_hoe = $Tools/Tool_Hoe
 @onready var tool_water = $Tools/Tool_Water
@@ -33,8 +38,9 @@ func _ready() -> void:
 	
 	seed_bag.hide()
 	selected_seed_type = ""
-	update_money(field_root.money if "money" in field_root else 0)
-	field_root.money_changed.connect(update_money)
+	
+	update_money(MoneyManager.current())
+	MoneyManager.money_changed.connect(update_money)
 
 	# Tool button signals
 	tool_hoe.pressed.connect(func(): select_tool(Tool.HOE))
@@ -54,6 +60,20 @@ func _ready() -> void:
 	pause_menu.resume_requested.connect(_resume_game)
 	pause_menu.options_requested.connect(_open_options_from_pause)
 	
+	store.hide()
+	store_btn.pressed.connect(show_store)
+	
+
+	SeedInventory.seeds_changed.connect(func(): seed_bag.refresh_counts())
+	WeatherManager.weather_changed.connect(func(id: String):
+		weather_label.text = "Weather: %s" % id
+	)
+	
+	WeatherManager.force_weather("SUNNY")
+
+	
+func show_store() -> void:
+	store.open()
 
 # Tool selection logic
 func select_tool(tool: Tool) -> void:
@@ -83,7 +103,6 @@ func select_tool(tool: Tool) -> void:
 		# Offset so cursor is centered
 		Input.set_custom_mouse_cursor(load(cursor_path), Input.CURSOR_ARROW, Vector2(16, 16))
 
-		
 	# Seed bag visible only for shovel
 	if tool == Tool.SHOVEL:
 		seed_bag.show()
@@ -137,6 +156,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			selected_tool,
 			selected_seed_type
 		)
+	
 	
 	# Call the highlighted rectangle funciton if mouse moves
 	if event is InputEventMouseMotion:

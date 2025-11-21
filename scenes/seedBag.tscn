@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://c76jw22x116ui"]
+[gd_scene load_steps=15 format=3 uid="uid://c76jw22x116ui"]
 
 [ext_resource type="Script" uid="uid://clt3oo6x2fnsm" path="res://src/seed_bag.gd" id="1_558kj"]
 [ext_resource type="Texture2D" uid="uid://2ntw642nblaf" path="res://art/Crop_Spritesheet.png" id="2_56mor"]
@@ -18,17 +18,47 @@ texture_margin_bottom = 15.0
 [sub_resource type="AtlasTexture" id="AtlasTexture_q1tlq"]
 atlas = ExtResource("2_56mor")
 region = Rect2(0.34413147, 47.62937, 14.864399, 16.053555)
-margin = Rect2(10, 10, 20, 20)
+margin = Rect2(5, 5, 10, 10)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bo2v1"]
 atlas = ExtResource("2_56mor")
 region = Rect2(0.945961, 127.46611, 15.103016, 16.333633)
-margin = Rect2(10, 10, 20, 20)
+margin = Rect2(5, 5, 10, 10)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x5gyi"]
 atlas = ExtResource("2_56mor")
 region = Rect2(96.77443, 48.746628, 15.438644, 15.103012)
-margin = Rect2(10, 10, 20, 20)
+margin = Rect2(5, 5, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_do61d"]
+atlas = ExtResource("2_56mor")
+region = Rect2(0.86727524, 144.96797, 13.272312, 13.424866)
+margin = Rect2(5, 5, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57kq6"]
+atlas = ExtResource("2_56mor")
+region = Rect2(16.462397, 15.386233, 15.39669, 17.280327)
+margin = Rect2(5, 5, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hai2q"]
+atlas = ExtResource("2_56mor")
+region = Rect2(95.67695, 81.36474, 15.932747, 15.039322)
+margin = Rect2(5, 5, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntcqv"]
+atlas = ExtResource("2_56mor")
+region = Rect2(97.6832, 129.58241, 13.1983185, 13.46907)
+margin = Rect2(5, 5, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_csde0"]
+atlas = ExtResource("2_56mor")
+region = Rect2(0.49173355, 113.11671, 14.332027, 14.413925)
+margin = Rect2(5, 5, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhv4l"]
+atlas = ExtResource("2_56mor")
+region = Rect2(1.2770805, 0.08165169, 13.773636, 16.677267)
+margin = Rect2(5, 5, 10, 10)
 
 [node name="SeedBag" type="PanelContainer"]
 anchors_preset = 15
@@ -73,12 +103,46 @@ icon = SubResource("AtlasTexture_q1tlq")
 icon_alignment = 1
 expand_icon = true
 
+[node name="Count" type="Label" parent="Padding/VBox/Center/Grid/Seed_Eggplant"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 2
+
 [node name="Seed_Tomato" type="Button" parent="Padding/VBox/Center/Grid"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 icon = SubResource("AtlasTexture_bo2v1")
 icon_alignment = 1
 expand_icon = true
+
+[node name="Count" type="Label" parent="Padding/VBox/Center/Grid/Seed_Tomato"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="Seed_Lemon" type="Button" parent="Padding/VBox/Center/Grid"]
 custom_minimum_size = Vector2(64, 64)
@@ -87,26 +151,164 @@ icon = SubResource("AtlasTexture_x5gyi")
 icon_alignment = 1
 expand_icon = true
 
-[node name="Button" type="Button" parent="Padding/VBox/Center/Grid"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
+[node name="Count" type="Label" parent="Padding/VBox/Center/Grid/Seed_Lemon"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 2
 
-[node name="Button2" type="Button" parent="Padding/VBox/Center/Grid"]
+[node name="Seed_Corn" type="Button" parent="Padding/VBox/Center/Grid"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+icon = SubResource("AtlasTexture_do61d")
+icon_alignment = 1
+expand_icon = true
 
-[node name="Button3" type="Button" parent="Padding/VBox/Center/Grid"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
+[node name="Count" type="Label" parent="Padding/VBox/Center/Grid/Seed_Corn"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 2
 
-[node name="Button4" type="Button" parent="Padding/VBox/Center/Grid"]
+[node name="Seed_Cucumber" type="Button" parent="Padding/VBox/Center/Grid"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+icon = SubResource("AtlasTexture_57kq6")
+icon_alignment = 1
+expand_icon = true
 
-[node name="Button5" type="Button" parent="Padding/VBox/Center/Grid"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
+[node name="Count" type="Label" parent="Padding/VBox/Center/Grid/Seed_Cucumber"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 2
 
-[node name="Button6" type="Button" parent="Padding/VBox/Center/Grid"]
+[node name="Seed_Grape" type="Button" parent="Padding/VBox/Center/Grid"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+icon = SubResource("AtlasTexture_hai2q")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Count" type="Label" parent="Padding/VBox/Center/Grid/Seed_Grape"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Seed_Pear" type="Button" parent="Padding/VBox/Center/Grid"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+icon = SubResource("AtlasTexture_ntcqv")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Count" type="Label" parent="Padding/VBox/Center/Grid/Seed_Pear"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Seed_Potato" type="Button" parent="Padding/VBox/Center/Grid"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+icon = SubResource("AtlasTexture_csde0")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Count" type="Label" parent="Padding/VBox/Center/Grid/Seed_Potato"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="Seed_Radish" type="Button" parent="Padding/VBox/Center/Grid"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+icon = SubResource("AtlasTexture_rhv4l")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Count" type="Label" parent="Padding/VBox/Center/Grid/Seed_Radish"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -27.0
+offset_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+vertical_alignment = 2

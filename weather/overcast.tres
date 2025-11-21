@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeatherDef" load_steps=2 format=3 uid="uid://cm1jbf7ypiwdx"]
+
+[ext_resource type="Script" uid="uid://lqc7ggdg81n8" path="res://weather/weather_def.gd" id="1_1t36l"]
+
+[resource]
+script = ExtResource("1_1t36l")
+id = &"OVERCAST"
+base_weight = 25
+dur_min = 20.0
+cooldown = 10.0
+metadata/_custom_type_script = "uid://lqc7ggdg81n8"

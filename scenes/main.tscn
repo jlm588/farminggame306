@@ -1,13 +1,9 @@
-[gd_scene load_steps=28 format=3 uid="uid://blbwu7v1mwrt8"]
+[gd_scene load_steps=25 format=3 uid="uid://blbwu7v1mwrt8"]
 
 [ext_resource type="Script" uid="uid://jqqy43y7iht0" path="res://src/main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://c2hxol7jiif5v" path="res://scenes/pause.tscn" id="2_0ld40"]
 [ext_resource type="Script" uid="uid://solkxtmrid5u" path="res://src/highlighter.gd" id="2_efxa6"]
 [ext_resource type="Script" uid="uid://c2vxviq8ju5if" path="res://src/field_root.gd" id="2_h2yge"]
-[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://src/plant_inv.gd" id="3_w48qg"]
-[ext_resource type="Resource" uid="uid://dkm0tblkjephj" path="res://plant/eggplant.tres" id="4_vivmo"]
-[ext_resource type="Resource" uid="uid://dfy2o6atwqymv" path="res://plant/tomato.tres" id="5_2cqfq"]
-[ext_resource type="Resource" uid="uid://csxnuvg6ex12p" path="res://plant/lemon.tres" id="5_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://hkj6rom8uqm6" path="res://art/farming_tileset.png" id="6_4c57u"]
 [ext_resource type="Texture2D" uid="uid://2ntw642nblaf" path="res://art/Crop_Spritesheet.png" id="7_efxa6"]
 [ext_resource type="Texture2D" uid="uid://daiufk3lu4vv6" path="res://art/tool_hoe.png" id="8_4c57u"]
@@ -23,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://b6mxo7ngak88k" path="res://sfx/menuclose.mp3" id="21_jscy8"]
 [ext_resource type="AudioStream" uid="uid://curktyysrsn8d" path="res://sfx/menuopen.mp3" id="22_pm3ni"]
 [ext_resource type="AudioStream" uid="uid://d0iujk64vwo1c" path="res://sfx/backgroundnoise.mp3" id="23_pm3ni"]
+[ext_resource type="PackedScene" uid="uid://d4i5mg7iyebkg" path="res://scenes/store.tscn" id="24_y6deb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eb6dy"]
 texture = ExtResource("6_4c57u")
@@ -173,7 +170,6 @@ script = ExtResource("1_0xm2m")
 
 [node name="FieldRoot" type="Node2D" parent="."]
 script = ExtResource("2_h2yge")
-plant_inv = Array[ExtResource("3_w48qg")]([ExtResource("4_vivmo"), ExtResource("5_eb6dy"), ExtResource("5_2cqfq")])
 
 [node name="Node2D" type="Node2D" parent="FieldRoot"]
 script = ExtResource("2_efxa6")
@@ -258,6 +254,14 @@ theme_override_constants/margin_right = 30
 [node name="HBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer"]
 layout_mode = 2
 
+[node name="WeatherLabel" type="Label" parent="HUD/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="Spacer2" type="Control" parent="HUD/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
 [node name="PauseButton" type="Button" parent="HUD/MarginContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -272,6 +276,15 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "$ 0"
 horizontal_alignment = 2
+
+[node name="Spacer3" type="Control" parent="HUD/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="StoreButton" type="Button" parent="HUD/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Store"
 
 [node name="SeedBag" parent="." instance=ExtResource("13_trceg")]
 layout_mode = 1
@@ -307,3 +320,6 @@ bus = &"SFX"
 [node name="BackgroundNoise" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("23_pm3ni")
 bus = &"Music"
+
+[node name="Store" parent="." instance=ExtResource("24_y6deb")]
+layout_mode = 1

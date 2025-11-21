@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="PlanteInv" load_steps=2 format=3 uid="uid://dkm0tblkjephj"]
 
-[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://src/plant_inv.gd" id="1_g7bee"]
+[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://plant/plant_inv.gd" id="1_g7bee"]
 
 [resource]
 script = ExtResource("1_g7bee")
 plant_name = "Eggplant"
 atlas_per_stage = Array[Vector2i]([Vector2i(4, 3), Vector2i(3, 3), Vector2i(1, 3), Vector2i(0, 3)])
-ticks_per_stage = Array[int]([5, 5, 3])
-harvest_value = 5
+ticks_per_stage = Array[int]([6, 5, 4])
+harvest_value = 22
+seed_cost = 15
+seed_drop_chance = 0.4
 metadata/_custom_type_script = "uid://dstu2fwykfdj7"

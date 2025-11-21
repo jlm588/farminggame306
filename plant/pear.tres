@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlanteInv" load_steps=2 format=3 uid="uid://b7taa6tx6tbcq"]
+
+[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://plant/plant_inv.gd" id="1_kyprj"]
+
+[resource]
+script = ExtResource("1_kyprj")
+plant_name = "Pear"
+atlas_per_stage = Array[Vector2i]([Vector2i(9, 8), Vector2i(7, 8), Vector2i(6, 8)])
+ticks_per_stage = Array[int]([8, 5])
+harvest_value = 24
+seed_cost = 15
+seed_drop_chance = 0.4
+metadata/_custom_type_script = "uid://dstu2fwykfdj7"
