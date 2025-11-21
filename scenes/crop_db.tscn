@@ -1,0 +1,17 @@
+[gd_scene load_steps=12 format=3 uid="uid://bxxtytwku1ojm"]
+
+[ext_resource type="Script" uid="uid://ct7wg5f53g5j3" path="res://src/autoload/cropDB.gd" id="1_40rp3"]
+[ext_resource type="Script" uid="uid://dstu2fwykfdj7" path="res://plant/plant_inv.gd" id="2_cht0m"]
+[ext_resource type="Resource" uid="uid://bpd1irf4irw5f" path="res://plant/corn.tres" id="3_7ri0j"]
+[ext_resource type="Resource" uid="uid://b7taa6tx6tbcq" path="res://plant/pear.tres" id="4_bt1p3"]
+[ext_resource type="Resource" uid="uid://b76yvsjn2qada" path="res://plant/grape.tres" id="5_ulpww"]
+[ext_resource type="Resource" uid="uid://csxnuvg6ex12p" path="res://plant/lemon.tres" id="6_3xxbv"]
+[ext_resource type="Resource" uid="uid://cxqvm2bosqlmb" path="res://plant/potato.tres" id="7_l4iry"]
+[ext_resource type="Resource" uid="uid://dol7p5hspqd7s" path="res://plant/radish.tres" id="8_od4bk"]
+[ext_resource type="Resource" uid="uid://dfy2o6atwqymv" path="res://plant/tomato.tres" id="9_mr4jl"]
+[ext_resource type="Resource" uid="uid://b0eq4xnqn5vy7" path="res://plant/cucumber.tres" id="10_vxskf"]
+[ext_resource type="Resource" uid="uid://dkm0tblkjephj" path="res://plant/eggplant.tres" id="11_vbr14"]
+
+[node name="CropDB" type="Node"]
+script = ExtResource("1_40rp3")
+plant_inv = Array[ExtResource("2_cht0m")]([ExtResource("3_7ri0j"), ExtResource("4_bt1p3"), ExtResource("5_ulpww"), ExtResource("6_3xxbv"), ExtResource("7_l4iry"), ExtResource("8_od4bk"), ExtResource("9_mr4jl"), ExtResource("10_vxskf"), ExtResource("11_vbr14")])

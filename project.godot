@@ -21,6 +21,7 @@ SeedInventory="*res://src/autoload/SeedInventory.gd"
 WeatherManager="*res://scenes/weather_manager.tscn"
 MoneyManager="*res://src/autoload/MoneyManager.gd"
 WeatherRule="*res://src/autoload/WeatherRule.gd"
+CropDb="*res://scenes/crop_db.tscn"
 
 [editor_plugins]
 
