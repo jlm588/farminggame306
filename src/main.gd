@@ -1,8 +1,20 @@
-class_name Main
 extends Control
+class_name Main
 
+## Main: High-level UI controller for the gameplay scene.
+##
+## This node coordinates:
+## - Player tool selection
+## - Seed selection UI
+## - Money display 
+## - Weather label updates
+## - Pause menu and options menu interactions
+## - Store opening
+
+## Tools available to the player UI.
 enum Tool { NONE, HOE, WATER, SHOVEL }
 
+## References to UI subnodes and gameplay controller.
 @onready var field_root = $FieldRoot
 @onready var seed_bag: SeedBag = $SeedBag
 @onready var money_label = $HUD/MarginContainer/HBoxContainer/MoneyLabel
@@ -12,26 +24,30 @@ enum Tool { NONE, HOE, WATER, SHOVEL }
 @onready var store = $Store
 @onready var store_btn = $HUD/MarginContainer/HBoxContainer/StoreButton
 
-
+## Tool selection buttons.
 @onready var tool_hoe = $Tools/Tool_Hoe
 @onready var tool_water = $Tools/Tool_Water
 @onready var tool_shovel = $Tools/Tool_Shovel
 
+## Options menu scene.
 var OptionsScene := preload("res://scenes/Option.tscn")
 
+## Whether selected a tool for the first time
 var first = true
 
-# Cursor icons 
+## Cursor icons used when switching tools.
 const CURSOR_ICONS = {
 	Tool.HOE: "res://art/tool_hoe.png",
 	Tool.WATER: "res://art/tool_water.png",
 	Tool.SHOVEL: "res://art/tool_shovel.png"
 }
 
+## Currently selected tool.
 var selected_tool: Tool = Tool.NONE     
+## Currently selected seed type (only used for shovel).
 var selected_seed_type: String = ""
 
-
+## Prepares UI, connects signals, and sets initial tool/weather.
 func _ready() -> void:
 	# play background audio
 	$BackgroundNoise.play()
@@ -39,6 +55,7 @@ func _ready() -> void:
 	seed_bag.hide()
 	selected_seed_type = ""
 	
+	# Initialize money display
 	update_money(MoneyManager.current())
 	MoneyManager.money_changed.connect(update_money)
 
@@ -50,9 +67,10 @@ func _ready() -> void:
 	# Seed buttons
 	seed_bag.seed_selected.connect(func(seed_name: String): selected_seed_type = seed_name)
 
-
 	# Start with default tool
 	select_tool(Tool.SHOVEL)
+	
+	# Pause button
 	if pause_btn.pressed:
 			if first:
 				$MenuOpen.play()
@@ -60,22 +78,24 @@ func _ready() -> void:
 	pause_menu.resume_requested.connect(_resume_game)
 	pause_menu.options_requested.connect(_open_options_from_pause)
 	
+	# Store
 	store.hide()
 	store_btn.pressed.connect(show_store)
 	
-
+	# Seed counts
 	SeedInventory.seeds_changed.connect(func(): seed_bag.refresh_counts())
 	WeatherManager.weather_changed.connect(func(id: String):
 		weather_label.text = "Weather: %s" % id
 	)
-	
+	# Weather updates
 	WeatherManager.force_weather("SUNNY")
 
-	
+## Opens the store menu.
 func show_store() -> void:
 	store.open()
 
-# Tool selection logic
+## Changes the active tool, updates cursor + UI highlights.
+## @param tool Tool enum value.
 func select_tool(tool: Tool) -> void:
 	#Audio played
 	if first:
@@ -109,23 +129,28 @@ func select_tool(tool: Tool) -> void:
 	else:
 		seed_bag.hide()
 
+## Toggles pause menu visibility.
 func _toggle_pause() -> void:
 	if get_tree().paused:
 		_resume_game()
 	else:
 		_pause_game()
 
+## Pauses the game and opens the pause menu.
 func _pause_game() -> void:
 	get_tree().paused = true
 	$MenuOpen.play()
 	pause_menu.open()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE) 
 
+## Resumes the game from pause menu.
 func _resume_game() -> void:
 	pause_menu.close()
 	get_tree().paused = false
 	$MenuClose.play()
 
+
+## Opens the options menu from pause menu.
 func _open_options_from_pause() -> void:
 	pause_menu.hide()
 	$MenuOpen.play()
@@ -139,14 +164,13 @@ func _open_options_from_pause() -> void:
 		pause_menu.open()
 	)
 
-# Money display
+## Updates the UI money label.
 func update_money(current: int) -> void:
 	if money_label:
 		money_label.text = "$ %d" % current
 
-# Input handling
+## Handles mouse click, mouse movement, hotkeys, and mouse wheel switching.
 func _unhandled_input(event: InputEvent) -> void:
-
 	# Mouse click for tools/seeds
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if selected_tool == Tool.NONE:
@@ -156,8 +180,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			selected_tool,
 			selected_seed_type
 		)
-	
-	
+		
 	# Call the highlighted rectangle funciton if mouse moves
 	if event is InputEventMouseMotion:
 		if selected_tool == Tool.NONE:
@@ -165,7 +188,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		field_root.call("handle_mouse_movement",
 			get_viewport().get_mouse_position(),
 		)
-
+		
 	# Hotkeys for tools (1,2,3)
 	if event is InputEventKey and event.pressed:
 		match event.keycode:
@@ -173,7 +196,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_2: select_tool(Tool.WATER)
 			KEY_3: select_tool(Tool.SHOVEL)
 			
-		
 	# Add inside _unhandled_input
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
@@ -181,6 +203,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			select_previous_tool()
 
+## Cycles forward through available tools.
 func select_next_tool() -> void:
 	#audio play
 	$Switchingtool.play()
@@ -189,6 +212,7 @@ func select_next_tool() -> void:
 	var next_index = (index + 1) % tool_order.size()
 	select_tool(tool_order[next_index])
 
+## Cycles backward through available tools.
 func select_previous_tool() -> void:
 	#audio play
 	$Switchingtool.play()
