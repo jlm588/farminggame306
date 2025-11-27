@@ -23,9 +23,7 @@ class_name WeatherRules
 
 ## Returns a dictionary describing gameplay modifiers for the active weather.
 ## @return Dictionary Weather-based gameplay modifiers.
-func get_mods() -> Dictionary:
-	var id := WeatherManager.current()
-	
+func get_mods_for(id: String) -> Dictionary:
 	var mods := {
 		"auto_water_add": 0,
 		"evap_every_n_ticks": 1,
@@ -34,7 +32,6 @@ func get_mods() -> Dictionary:
 		"seed_drop_mult": 1.0,
 		"price_mult": 1.0,
 	}
-	
 	match id:
 		"RAIN":
 			mods.auto_water_add = rain_water_add
@@ -46,8 +43,9 @@ func get_mods() -> Dictionary:
 		"HEATWAVE":
 			mods.evap_amount = max(1, heatwave_evap_mult)
 			mods.price_mult = max(0.0, heatwave_price_mult)
-
 		_:
 			pass
-
 	return mods
+
+func get_mods() -> Dictionary:
+	return get_mods_for(WeatherManager.current())
