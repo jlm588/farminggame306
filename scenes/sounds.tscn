@@ -1,0 +1,65 @@
+[gd_scene load_steps=12 format=3 uid="uid://nc8v1ts25vnl"]
+
+[ext_resource type="AudioStream" uid="uid://ci1tedhvcsj7i" path="res://sfx/click3.mp3" id="1_rl5xe"]
+[ext_resource type="AudioStream" uid="uid://c1law74dic6d0" path="res://sfx/switchingtool.mp3" id="2_p1d1g"]
+[ext_resource type="AudioStream" uid="uid://b6mxo7ngak88k" path="res://sfx/menuclose.mp3" id="3_qpfqm"]
+[ext_resource type="AudioStream" uid="uid://curktyysrsn8d" path="res://sfx/menuopen.mp3" id="4_qac78"]
+[ext_resource type="AudioStream" uid="uid://d0iujk64vwo1c" path="res://sfx/backgroundnoise.mp3" id="5_ayjjs"]
+[ext_resource type="AudioStream" uid="uid://yvb3n0rvk066" path="res://sfx/storeopen.mp3" id="6_t0uca"]
+[ext_resource type="AudioStream" uid="uid://b1vsj0bivhdto" path="res://sfx/storeclose.mp3" id="7_l6vrb"]
+[ext_resource type="AudioStream" uid="uid://f6q5pct0s7xe" path="res://sfx/ploptile.mp3" id="8_ayjjs"]
+[ext_resource type="AudioStream" uid="uid://bfsuwghfiimaf" path="res://sfx/plantgrown.mp3" id="9_t0uca"]
+[ext_resource type="AudioStream" uid="uid://vvfi0lqtravh" path="res://sfx/harvest.mp3" id="10_l6vrb"]
+[ext_resource type="AudioStream" uid="uid://b6lag3sfdiakg" path="res://sfx/plantwater.mp3" id="11_hgnek"]
+
+[node name="Sounds" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_rl5xe")
+bus = &"SFX"
+
+[node name="Switchingtool" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_p1d1g")
+bus = &"SFX"
+
+[node name="MenuClose" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_qpfqm")
+bus = &"SFX"
+
+[node name="MenuOpen" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_qac78")
+bus = &"SFX"
+
+[node name="BackgroundNoise" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_ayjjs")
+bus = &"Music"
+
+[node name="StoreOpen" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_t0uca")
+bus = &"SFX"
+
+[node name="StoreClose" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_l6vrb")
+bus = &"SFX"
+
+[node name="Ploptile" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_ayjjs")
+bus = &"SFX"
+
+[node name="Plantgrown" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_t0uca")
+bus = &"SFX"
+
+[node name="Harvest" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_l6vrb")
+bus = &"SFX"
+
+[node name="Plantwater" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_hgnek")
+bus = &"SFX"
