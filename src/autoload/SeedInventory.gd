@@ -1,4 +1,5 @@
 extends Node
+class_name Seed_Inventory
 ## SeedInventory: Centralized store of all seed counts.
 ##
 ## Maintains a dictionary mapping seed type → count.
