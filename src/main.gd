@@ -11,11 +11,10 @@ class_name Main
 ## - Pause menu and options menu interactions
 ## - Store opening
 
-## Tools available to the player UI.
-enum Tool { NONE, HOE, WATER, SHOVEL }
 
 ## References to UI subnodes and gameplay controller.
 @onready var field_root = $FieldRoot
+@onready var tool_system: ToolSystem = $ToolSystem
 @onready var seed_bag: SeedBag = $SeedBag
 @onready var money_label = $HUD/MarginContainer/HBoxContainer/MoneyLabel
 @onready var pause_btn = $HUD/MarginContainer/HBoxContainer/PauseButton
@@ -37,15 +36,10 @@ var first = true
 
 ## Cursor icons used when switching tools.
 const CURSOR_ICONS = {
-	Tool.HOE: "res://art/tool_hoe.png",
-	Tool.WATER: "res://art/tool_water.png",
-	Tool.SHOVEL: "res://art/tool_shovel.png"
+	ToolSystem.Tool.HOE: "res://art/tool_hoe.png",
+	ToolSystem.Tool.WATER: "res://art/tool_water.png",
+	ToolSystem.Tool.SHOVEL: "res://art/tool_shovel.png"
 }
-
-## Currently selected tool.
-var selected_tool: Tool = Tool.NONE     
-## Currently selected seed type (only used for shovel).
-var selected_seed_type: String = ""
 
 ## Prepares UI, connects signals, and sets initial tool/weather.
 func _ready() -> void:
@@ -53,22 +47,26 @@ func _ready() -> void:
 	$BackgroundNoise.play()
 	
 	seed_bag.hide()
-	selected_seed_type = ""
 	
 	# Initialize money display
 	update_money(MoneyManager.current())
 	MoneyManager.money_changed.connect(update_money)
 
 	# Tool button signals
-	tool_hoe.pressed.connect(func(): select_tool(Tool.HOE))
-	tool_water.pressed.connect(func(): select_tool(Tool.WATER))
-	tool_shovel.pressed.connect(func(): select_tool(Tool.SHOVEL))
+	tool_hoe.pressed.connect(func(): tool_system.select_tool(ToolSystem.Tool.HOE))
+	tool_water.pressed.connect(func(): tool_system.select_tool(ToolSystem.Tool.WATER))
+	tool_shovel.pressed.connect(func(): tool_system.select_tool(ToolSystem.Tool.SHOVEL))
 
 	# Seed buttons
-	seed_bag.seed_selected.connect(func(seed_name: String): selected_seed_type = seed_name)
-
-	# Start with default tool
-	select_tool(Tool.SHOVEL)
+	seed_bag.seed_selected.connect(func(seed_name: String):
+		tool_system.select_seed(seed_name)
+	)
+	
+	# React to tool changes to update UI
+	tool_system.tool_changed.connect(_on_tool_changed)
+	
+	# Default tool
+	tool_system.select_tool(ToolSystem.Tool.SHOVEL)
 	
 	# Pause button
 	if pause_btn.pressed:
@@ -86,45 +84,47 @@ func _ready() -> void:
 	SeedInventory.seeds_changed.connect(func(): seed_bag.refresh_counts())
 	WeatherManager.weather_changed.connect(func(id: String):
 		weather_label.text = "Weather: %s" % id
+		weather_label.tooltip_text = WeatherRule.get_brief_description(id)
 	)
 	# Weather updates
 	WeatherManager.force_weather("SUNNY")
+	weather_label.tooltip_text = WeatherRule.get_brief_description("SUNNY")
 
 ## Opens the store menu.
 func show_store() -> void:
 	store.open()
 
-## Changes the active tool, updates cursor + UI highlights.
+## When changes the active tool, updates cursor + UI highlights.
 ## @param tool Tool enum value.
-func select_tool(tool: Tool) -> void:
-	#Audio played
+func _on_tool_changed(t: ToolSystem.Tool) -> void:
+	# Play switching SFX (ignore first time)
 	if first:
 		first = false
 	else:
 		$Switchingtool.play()
-	selected_tool = tool
-
-	# Reset highlights and scale
+	# Reset highlights
 	for btn in [tool_hoe, tool_water, tool_shovel]:
 		btn.modulate = Color.WHITE
-
-	# Highlight selected tool
-	match tool:
-		Tool.HOE:
+	# Highlight selected tool button
+	match t:
+		ToolSystem.Tool.HOE:
 			tool_hoe.modulate = Color.YELLOW
-		Tool.WATER:
+		ToolSystem.Tool.WATER:
 			tool_water.modulate = Color.YELLOW
-		Tool.SHOVEL:
+		ToolSystem.Tool.SHOVEL:
 			tool_shovel.modulate = Color.YELLOW
-
-	# Update cursor
-	var cursor_path = CURSOR_ICONS.get(tool, "")
+		_:
+			pass
+	# Update cursor icon
+	var cursor_path = CURSOR_ICONS.get(t, "")
 	if cursor_path != "" and ResourceLoader.exists(cursor_path):
-		# Offset so cursor is centered
-		Input.set_custom_mouse_cursor(load(cursor_path), Input.CURSOR_ARROW, Vector2(16, 16))
-
-	# Seed bag visible only for shovel
-	if tool == Tool.SHOVEL:
+		Input.set_custom_mouse_cursor(
+			load(cursor_path),
+			Input.CURSOR_ARROW,
+			Vector2(16, 16)
+		)
+	# Seed bag only visible when SHOVEL is active
+	if t == ToolSystem.Tool.SHOVEL:
 		seed_bag.show()
 	else:
 		seed_bag.hide()
@@ -163,60 +163,41 @@ func _open_options_from_pause() -> void:
 		opt.queue_free()
 		pause_menu.open()
 	)
-
+	
+	
 ## Updates the UI money label.
 func update_money(current: int) -> void:
 	if money_label:
 		money_label.text = "$ %d" % current
+		
 
 ## Handles mouse click, mouse movement, hotkeys, and mouse wheel switching.
 func _unhandled_input(event: InputEvent) -> void:
+	var current_tool := tool_system.get_selected_tool()
 	# Mouse click for tools/seeds
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if selected_tool == Tool.NONE:
+		if current_tool == ToolSystem.Tool.NONE:
 			return
-		field_root.call("handle_click",
-			get_viewport().get_mouse_position(),
-			selected_tool,
-			selected_seed_type
-		)
+		tool_system.handle_click(get_viewport().get_mouse_position())
 		
-	# Call the highlighted rectangle funciton if mouse moves
+	# Mouse move → highlight tile
 	if event is InputEventMouseMotion:
-		if selected_tool == Tool.NONE:
+		if current_tool == ToolSystem.Tool.NONE:
 			return
-		field_root.call("handle_mouse_movement",
-			get_viewport().get_mouse_position(),
+		field_root.handle_mouse_movement(
+			get_viewport().get_mouse_position()
 		)
 		
 	# Hotkeys for tools (1,2,3)
 	if event is InputEventKey and event.pressed:
 		match event.keycode:
-			KEY_1: select_tool(Tool.HOE)
-			KEY_2: select_tool(Tool.WATER)
-			KEY_3: select_tool(Tool.SHOVEL)
+			KEY_1: tool_system.select_tool(ToolSystem.Tool.HOE)
+			KEY_2: tool_system.select_tool(ToolSystem.Tool.WATER)
+			KEY_3: tool_system.select_tool(ToolSystem.Tool.SHOVEL)
 			
-	# Add inside _unhandled_input
+	# Mouse wheel tool cycling
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			select_next_tool()
+			tool_system.select_next_tool()
 		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			select_previous_tool()
-
-## Cycles forward through available tools.
-func select_next_tool() -> void:
-	#audio play
-	$Switchingtool.play()
-	var tool_order = [Tool.HOE, Tool.WATER, Tool.SHOVEL]
-	var index = tool_order.find(selected_tool)
-	var next_index = (index + 1) % tool_order.size()
-	select_tool(tool_order[next_index])
-
-## Cycles backward through available tools.
-func select_previous_tool() -> void:
-	#audio play
-	$Switchingtool.play()
-	var tool_order = [Tool.HOE, Tool.WATER, Tool.SHOVEL]
-	var index = tool_order.find(selected_tool)
-	var prev_index = (index - 1 + tool_order.size()) % tool_order.size()
-	select_tool(tool_order[prev_index])
+			tool_system.select_previous_tool()
