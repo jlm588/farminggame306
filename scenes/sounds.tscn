@@ -1,6 +1,7 @@
-[gd_scene load_steps=12 format=3 uid="uid://nc8v1ts25vnl"]
+[gd_scene load_steps=13 format=3 uid="uid://nc8v1ts25vnl"]
 
 [ext_resource type="AudioStream" uid="uid://ci1tedhvcsj7i" path="res://sfx/click3.mp3" id="1_rl5xe"]
+[ext_resource type="Script" uid="uid://bwq5usgjy5c4u" path="res://scenes/sounds.gd" id="1_t0uca"]
 [ext_resource type="AudioStream" uid="uid://c1law74dic6d0" path="res://sfx/switchingtool.mp3" id="2_p1d1g"]
 [ext_resource type="AudioStream" uid="uid://b6mxo7ngak88k" path="res://sfx/menuclose.mp3" id="3_qpfqm"]
 [ext_resource type="AudioStream" uid="uid://curktyysrsn8d" path="res://sfx/menuopen.mp3" id="4_qac78"]
@@ -19,6 +20,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_t0uca")
 
 [node name="Click" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("1_rl5xe")
