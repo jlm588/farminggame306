@@ -46,6 +46,23 @@ func get_mods_for(id: String) -> Dictionary:
 		_:
 			pass
 	return mods
+	
+## Returns a string describing the weather effect.
+func get_brief_description(id: String) -> String:
+	match id:
+		"SUNNY":
+			return "Normal conditions. Nothing special happens."
+		"RAIN":
+			return "Rain waters all tiles automatically."
+		"OVERCAST":
+			return "Evaporation is slower. Crops grow slightly slower."
+		"WINDY":
+			return "Higher chance to get extra seeds when harvesting."
+		"HEATWAVE":
+			return "Soil dries faster, but harvested crops sell for a higher price."
+		_:
+			return "No special effects."
+
 
 func get_mods() -> Dictionary:
 	return get_mods_for(WeatherManager.current())
