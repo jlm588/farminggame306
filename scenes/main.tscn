@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://2ntw642nblaf" path="res://art/Crop_Spritesheet.png" id="7_efxa6"]
 [ext_resource type="Texture2D" uid="uid://daiufk3lu4vv6" path="res://art/tool_hoe.png" id="8_4c57u"]
 [ext_resource type="Texture2D" uid="uid://bendh5twpi3g" path="res://art/tool_water.png" id="9_efxa6"]
-[ext_resource type="Texture2D" uid="uid://cp5qekqjaw1sw" path="res://art/tool_shovel.png" id="10_dg77c"]
+[ext_resource type="Texture2D" uid="uid://b020ptjsb52pj" path="res://art/tool_shovel.png" id="10_dg77c"]
 [ext_resource type="AudioStream" uid="uid://vvfi0lqtravh" path="res://sfx/harvest.mp3" id="12_muem4"]
 [ext_resource type="AudioStream" uid="uid://b6lag3sfdiakg" path="res://sfx/plantwater.mp3" id="13_dp3eg"]
 [ext_resource type="PackedScene" uid="uid://c76jw22x116ui" path="res://scenes/seedBag.tscn" id="13_trceg"]
@@ -170,6 +170,7 @@ mouse_filter = 2
 script = ExtResource("1_0xm2m")
 
 [node name="FieldRoot" type="Node2D" parent="."]
+position = Vector2(420, 150)
 script = ExtResource("2_h2yge")
 
 [node name="Node2D" type="Node2D" parent="FieldRoot"]
@@ -250,8 +251,8 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -45.0
-offset_bottom = 45.0
+offset_left = -1117.0
+offset_bottom = 62.0
 grow_horizontal = 0
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 30
@@ -265,7 +266,7 @@ mouse_filter = 0
 theme_override_font_sizes/font_size = 24
 
 [node name="Spacer2" type="Control" parent="HUD/MarginContainer/HBoxContainer"]
-custom_minimum_size = Vector2(20, 0)
+custom_minimum_size = Vector2(318, 0)
 layout_mode = 2
 
 [node name="PauseButton" type="Button" parent="HUD/MarginContainer/HBoxContainer"]
@@ -274,7 +275,7 @@ theme_override_font_sizes/font_size = 24
 text = "Pause"
 
 [node name="Spacer" type="Control" parent="HUD/MarginContainer/HBoxContainer"]
-custom_minimum_size = Vector2(20, 0)
+custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 
 [node name="MoneyLabel" type="Label" parent="HUD/MarginContainer/HBoxContainer"]
