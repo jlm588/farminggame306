@@ -25,7 +25,7 @@ CropDb="*res://scenes/crop_db.tscn"
 
 [editor_plugins]
 
-enabled=PackedStringArray()
+enabled=PackedStringArray("res://addons/gut/plugin.cfg")
 
 [rendering]
 
