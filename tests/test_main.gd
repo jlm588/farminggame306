@@ -11,7 +11,7 @@ func before_each():
 
 func test_check_initial_states():
 	assert_eq(main.first, false)
-	 
+
 func test_show_store():
 	main.show_store()
 	assert_eq(main.store.visible, true)
