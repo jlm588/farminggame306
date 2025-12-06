@@ -128,7 +128,7 @@ func tick_update() -> void:
 
 					if c.advance_growth(p, need):
 						$Main.sound.plantgrownSound
-						$Plantgrown.play()
+						# $Plantgrown.play()
 						draw_plant(pos, c.stage_idx)
 		cells[pos] = c
 
