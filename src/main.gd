@@ -23,6 +23,9 @@ class_name Main
 @onready var store = $Store
 @onready var store_btn = $HUD/MarginContainer/HBoxContainer/StoreButton
 
+# Sounds References
+@onready var sound = $MainSounds
+
 ## Tool selection buttons.
 @onready var tool_hoe = $Tools/Tool_Hoe
 @onready var tool_water = $Tools/Tool_Water
@@ -44,7 +47,9 @@ const CURSOR_ICONS = {
 ## Prepares UI, connects signals, and sets initial tool/weather.
 func _ready() -> void:
 	# play background audio
-	$BackgroundNoise.play()
+	sound.BackgroundNoise()
+	# $BackgroundNoise.play()
+	
 	
 	seed_bag.hide()
 	
@@ -71,7 +76,8 @@ func _ready() -> void:
 	# Pause button
 	if pause_btn.pressed:
 			if first:
-				$MenuOpen.play()
+				sound.mOpenSound()
+				# $MenuOpen.play()
 	pause_btn.pressed.connect(_toggle_pause)
 	pause_menu.resume_requested.connect(_resume_game)
 	pause_menu.options_requested.connect(_open_options_from_pause)
@@ -101,7 +107,7 @@ func _on_tool_changed(t: ToolSystem.Tool) -> void:
 	if first:
 		first = false
 	else:
-		$Switchingtool.play()
+		# $Switchingtool.play()
 	# Reset highlights
 	for btn in [tool_hoe, tool_water, tool_shovel]:
 		btn.modulate = Color.WHITE
