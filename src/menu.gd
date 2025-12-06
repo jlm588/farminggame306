@@ -10,6 +10,7 @@ var OptionsScene := preload("res://scenes/Option.tscn")
 
 ## Sets up initial UI state and plays background audio.
 func _ready():
+	Input.set_custom_mouse_cursor(null)
 	$CenterContainer/VBoxContainer/StartButton.grab_focus()
 	$BackgroundNoise.play()
 

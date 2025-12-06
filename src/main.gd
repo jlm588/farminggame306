@@ -67,7 +67,7 @@ func _ready() -> void:
 	tool_system.tool_changed.connect(_on_tool_changed)
 	
 	# Default tool
-	tool_system.select_tool(ToolSystem.Tool.SHOVEL)
+	tool_system.select_tool(ToolSystem.Tool.NONE)
 	
 	# Pause button
 	if pause_btn.pressed:
@@ -118,6 +118,7 @@ func _on_tool_changed(t: ToolSystem.Tool) -> void:
 			pass
 	
 	# Update cursor icon
+
 	var cursor_path = CURSOR_ICONS.get(t, "")
 	if cursor_path != "" and ResourceLoader.exists(cursor_path):
 		Input.set_custom_mouse_cursor(
@@ -125,6 +126,7 @@ func _on_tool_changed(t: ToolSystem.Tool) -> void:
 			Input.CURSOR_ARROW,
 			Vector2(16, 16)
 		)
+
 	# Seed bag only visible when SHOVEL is active
 	if t == ToolSystem.Tool.SHOVEL:
 		seed_bag.show()
