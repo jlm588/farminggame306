@@ -1,0 +1,266 @@
+commit cad49cf5c522da5ad4cf0cb6e497919708854dbe
+Author: Abdullah <atn905@usask.ca>
+Date:   Fri Dec 5 14:13:16 2025 -0600
+
+    finished visual updates and a few smaller bugs. application gives error when cursor moves on and off screen however this does not affect gameplay at all
+
+commit 573a0a2ab18fd9b11c3fff165593d683e0b7e8dc
+Author: Abdullah <atn905@usask.ca>
+Date:   Thu Dec 4 13:39:01 2025 -0600
+
+    added new sprites for tools and tilemap. working on cursor bug (tools do not reset and when the game is relaunched the previous selected tool shows up instead of the cursor)
+
+commit 0fb79d4f4aaf5c7f4f3cd9f7bb83f78fdee9584f
+Author: justin mataverde <jlm588@usask.ca>
+Date:   Fri Dec 5 20:43:35 2025 -0600
+
+    cleaned sound
+
+commit 7cf2ef7f500c9148de205f05fbf70e1f52d88949
+Author: justin mataverde <jlm588@usask.ca>
+Date:   Fri Dec 5 20:19:38 2025 -0600
+
+    .ds_store merged
+
+commit 0d1252a94e6c478a7ebedb654729a92783f41a43
+Author: justin mataverde <jlm588@usask.ca>
+Date:   Fri Dec 5 20:17:59 2025 -0600
+
+    merged linxuan into main
+
+commit 724159bcee450ee2e8be90bd8f712d4dd1b55eab
+Author: justin mataverde <jlm588@usask.ca>
+Date:   Thu Dec 4 15:45:41 2025 -0600
+
+    added functions for each sound
+
+commit 9d6b3dfd539d44c638cde9b9b5453aeedd9de316
+Author: justin mataverde <jlm588@usask.ca>
+Date:   Thu Dec 4 15:38:09 2025 -0600
+
+    made sfx and background noise it's own scene
+
+commit 752f6f50c800fedbfe7a931585bd9d578d132fcc
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Wed Dec 3 19:03:36 2025 -0600
+
+    separate toolsystem from field root and main
+
+commit be43b98e4f88e4826df03e2c8894a527bb47476b
+Author: huayihuang <huh742@usask.ca>
+Date:   Fri Dec 5 21:47:03 2025 -0600
+
+    Restored the gitignore file to try to resolve the conflict
+
+commit cb8ffca320919f6ca68baed20e2128572f1fbb84
+Author: huayihuang <huh742@usask.ca>
+Date:   Fri Dec 5 21:40:27 2025 -0600
+
+    Removed all export files
+
+commit 5e1cf157d521bab0d3450a448ae20c6b9f612c50
+Author: huayihuang <huh742@usask.ca>
+Date:   Fri Dec 5 21:37:40 2025 -0600
+
+    Include all addon files
+
+commit 24621b30ad4762f169c0826788ee81a3e5d5ea2b
+Merge: 985ddc6 674f404
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Fri Dec 5 21:36:52 2025 -0600
+
+    Finish merge
+
+commit 985ddc6b9694863ca78807595a5e7506040faed4
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Fri Dec 5 21:32:36 2025 -0600
+
+    fixed sounds bugs
+
+commit 674f404d0db4aabfd7ca8c5d271f9175cd175905
+Author: Justin Mataverde (jlm588) <jlm588@mail.usask.ca>
+Date:   Fri Dec 5 21:31:35 2025 -0600
+
+    removed /addons to include the testing in addons
+
+commit a3bd39ff24fe062fb0d4b875017bb8640e7ff148
+Merge: a745fc9 b9db440
+Author: justin mataverde <jlm588@usask.ca>
+Date:   Fri Dec 5 20:48:05 2025 -0600
+
+    export
+
+commit a745fc9e416b5df045ef021e158dad1812193395
+Author: justin mataverde <jlm588@usask.ca>
+Date:   Fri Dec 5 20:43:35 2025 -0600
+
+    cleaned sound
+
+commit f551b2e8c2bc9aac2d5c88cbdb561050bdfc2402
+Author: justin mataverde <jlm588@usask.ca>
+Date:   Fri Dec 5 20:19:38 2025 -0600
+
+    .ds_store merged
+
+commit ad45e8f44c7a05ef8640f0722be4b0f843e1da3d
+Author: justin mataverde <jlm588@usask.ca>
+Date:   Fri Dec 5 20:17:59 2025 -0600
+
+    merged linxuan into main
+
+commit b9db4406ed36d6abd7774264369f512f781cfaab
+Author: Abdullah <atn905@usask.ca>
+Date:   Fri Dec 5 14:13:16 2025 -0600
+
+    finished visual updates and a few smaller bugs. application gives error when cursor moves on and off screen however this does not affect gameplay at all
+
+commit eba8e15ce5a6c34b8a06ea80cb70084eea34baef
+Merge: faf23ab f560390
+Author: Justin Mataverde (jlm588) <jlm588@mail.usask.ca>
+Date:   Thu Dec 4 16:45:39 2025 -0600
+
+    Merge branch 'Test' into 'main'
+    
+    Test
+    
+    See merge request jlm588/306farminggame!8
+
+commit f560390dc9c3f06fbc4c71f89ab23815d667520f
+Author: huayihuang <huh742@usask.ca>
+Date:   Thu Dec 4 16:31:29 2025 -0600
+
+    Test script for crop db done
+
+commit 97c8d640dc1c0fb3f0bd3497bc43a75b491c9b6d
+Author: huayihuang <huh742@usask.ca>
+Date:   Thu Dec 4 15:54:34 2025 -0600
+
+    Finished the test script for seed inventory
+
+commit faf23abf21cb604585458f32bb2bbcfbda81e42c
+Author: justin mataverde <jlm588@usask.ca>
+Date:   Thu Dec 4 15:45:41 2025 -0600
+
+    added functions for each sound
+
+commit 597e139f197c4b2ead738dc242cbd4534413af61
+Author: justin mataverde <jlm588@usask.ca>
+Date:   Thu Dec 4 15:38:09 2025 -0600
+
+    made sfx and background noise it's own scene
+
+commit ec7b3cfb92703bd275229b3d0c66a6a8be3ab1a0
+Author: huayihuang <huh742@usask.ca>
+Date:   Thu Dec 4 15:19:32 2025 -0600
+
+    Finished the test script for main
+
+commit 263e3680c90e1c50f6cb7b57c88f506b962d07cd
+Author: Abdullah <atn905@usask.ca>
+Date:   Thu Dec 4 13:39:01 2025 -0600
+
+    added new sprites for tools and tilemap. working on cursor bug (tools do not reset and when the game is relaunched the previous selected tool shows up instead of the cursor)
+
+commit 4ca8c7872a07c60f50acc21b7a1ef474e91c57b6
+Merge: 2982cab 76f149e
+Author: Linxuan Shi (lis143) <lis143@mail.usask.ca>
+Date:   Wed Dec 3 19:04:25 2025 -0600
+
+    Merge branch 'linxuan' into 'main'
+    
+    separate toolsystem from field root and main
+    
+    See merge request jlm588/306farminggame!7
+
+commit 76f149e141df2839549d80a4c9f598f554153813
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Wed Dec 3 19:03:36 2025 -0600
+
+    separate toolsystem from field root and main
+
+commit 2982cabe8c8f91a00ee70adbab881354ee2aa033
+Merge: 3d4e7c9 749a935
+Author: Linxuan Shi (lis143) <lis143@mail.usask.ca>
+Date:   Thu Nov 27 12:54:11 2025 -0600
+
+    Merge branch 'linxuan' into 'main'
+    
+    added some GUT tests
+    
+    See merge request jlm588/306farminggame!6
+
+commit 749a935e2e6b4b7f231f085acd2105ffed16bc26
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Thu Nov 27 12:53:29 2025 -0600
+
+    added some GUT tests
+
+commit 3d4e7c9c75bd5a4971be08c18e30249c00f7e0ce
+Merge: a57733f 286ec9b
+Author: Linxuan Shi (lis143) <lis143@mail.usask.ca>
+Date:   Fri Nov 21 02:26:47 2025 -0600
+
+    Merge branch 'linxuan' into 'main'
+    
+    added documentation
+    
+    See merge request jlm588/306farminggame!5
+
+commit 286ec9b17c851acabc69140963e15a162483e436
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Fri Nov 21 02:22:32 2025 -0600
+
+    added documentation
+
+commit a57733f33755b7ea13c593ec427da654806ecb3e
+Merge: b4fffc7 b646d80
+Author: Linxuan Shi (lis143) <lis143@mail.usask.ca>
+Date:   Thu Nov 20 21:50:54 2025 -0600
+
+    Merge branch 'linxuan' into 'main'
+    
+    Linxuan
+    
+    See merge request jlm588/306farminggame!4
+
+commit b646d80ac352b07530379dcceb5d959bbffa06ef
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Thu Nov 20 21:50:07 2025 -0600
+
+     move all cell operations to celldata and move all crop data from field to cropDB
+
+commit f6c3c2ec856a94da8cf0a67e2d7c1b6d44875626
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Thu Nov 20 21:03:21 2025 -0600
+
+    separate weather rule and money management from field root
+
+commit 98a581f5f347120ec63c8fd02892a1319d5c178f
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Tue Nov 11 00:47:57 2025 -0600
+
+     fix typo
+
+commit eea6ec57567a88ce9b31d3c265f2bfe420f35982
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Tue Nov 11 00:26:34 2025 -0600
+
+    added more weather
+
+commit 83931c62bdfb6c026adcc0a910e6e0a8d71eae8e
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Tue Nov 11 00:01:51 2025 -0600
+
+     added a weather system
+
+commit 0b8acddbaae714cb9a43a268294993860d00c976
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Mon Nov 10 22:35:27 2025 -0600
+
+    added more plants
+
+commit a39cbd4cbc58fc48e0e865b478176f62c484a786
+Author: Linxuan Shi <lis143@usask.ca>
+Date:   Mon Nov 10 21:50:31 2025 -0600
+
+     added a shop system
