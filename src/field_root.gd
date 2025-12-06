@@ -18,6 +18,7 @@ enum Tool  { NONE, HOE, WATER, SHOVEL }
 @onready var plant_map: TileMap = $PlantMap
 ## TileSet source ID for soil tiles.
 @export var GROUND_SOURCE_ID: int = 0
+@onready var sounds: = $"../Sounds"
 
 ## Atlas coordinates for different soil types.
 const ATLAS_GRASS := Vector2i(0, 0)
@@ -44,6 +45,7 @@ var tick_accum := 0.0
 
 ## Counts total ticks since game start
 var _tick_counter: int = 0
+
 
 
 ## Current highlight rectangle position used by the UI.
@@ -127,7 +129,7 @@ func tick_update() -> void:
 					var need := int(ceil(float(base_need) * growth_need_mult))
 
 					if c.advance_growth(p, need):
-						$Main.sound.plantgrownSound
+						sounds.plantgrownSound()
 						# $Plantgrown.play()
 						draw_plant(pos, c.stage_idx)
 		cells[pos] = c

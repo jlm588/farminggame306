@@ -10,16 +10,13 @@ signal seed_changed(new_seed: String)
 ## Reference to FieldRoot (set in the editor).
 @export var field_root_path: NodePath
 @onready var field_root: FieldRoot = get_node(field_root_path)
+@onready var sounds := $"../Sounds"
 
 ## Currently selected tool.
 var _selected_tool: Tool = Tool.NONE
 
 ## Currently selected seed type 
 var _selected_seed: String = ""
-@onready var sfx_ploptile: AudioStreamPlayer   = field_root.get_node("Ploptile")
-@onready var sfx_plantwater: AudioStreamPlayer = field_root.get_node("Plantwater")
-@onready var sfx_harvest: AudioStreamPlayer    = field_root.get_node("Harvest")
-@onready var sfx_plantgrown: AudioStreamPlayer = field_root.get_node("Plantgrown")
 
 ## Gets the currently selected tool.
 ## @return Tool The active tool chosen by the player (HOE, WATER, SHOVEL, or NONE).
@@ -113,9 +110,8 @@ func _apply_hoe(pos: Vector2i, cell: CellData) -> void:
 		cell.soil = CellData.Soil.DRY
 		cell.saturation = 0
 		field_root.draw_ground(pos, cell.soil)
-		if sfx_ploptile:
-			sfx_ploptile.play()
-		return
+		sounds.plopSound()
+		
 	# Harvest if there is a fully grown crop
 	if cell.has_seed:
 		var p := field_root.get_plant_by_name(cell.seed_type)
@@ -125,8 +121,7 @@ func _apply_hoe(pos: Vector2i, cell: CellData) -> void:
 ## Uses watering tool. Delegates to [method _water_cell].
 func _apply_water(pos: Vector2i, cell: CellData) -> void:
 	field_root._water_cell(pos, cell, field_root.water_add)
-	if sfx_plantwater:
-		sfx_plantwater.play()
+	sounds.plantwaterSound()
 
 ## Attempts to plant the given seed.
 ## - Cell must be plantable
@@ -143,8 +138,7 @@ func _apply_shovel(pos: Vector2i, cell: CellData, seed_type: String) -> void:
 		return
 	cell.plant(seed_type, p.harvest_value)
 	field_root.draw_plant(pos, cell.stage_idx)
-	if sfx_ploptile:
-			sfx_ploptile.play()
+	sounds.plopSound()
 
 ## Collects money, applies seed drop chance, and clears tile.
 ## WeatherRules can modify:
@@ -170,5 +164,4 @@ func _harvest(pos: Vector2i, cell: CellData) -> void:
 			SeedInventory.add(seed_name, 1)
 	cell.clear_after_harvest()
 	field_root.draw_plant(pos, -1)
-	if sfx_harvest:
-		sfx_harvest.play()
+	sounds.harvestSound()

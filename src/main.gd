@@ -22,6 +22,7 @@ class_name Main
 @onready var weather_label = $HUD/MarginContainer/HBoxContainer/WeatherLabel
 @onready var store = $Store
 @onready var store_btn = $HUD/MarginContainer/HBoxContainer/StoreButton
+@onready var sounds = $Sounds
 
 ## Tool selection buttons.
 @onready var tool_hoe = $Tools/Tool_Hoe
@@ -44,9 +45,7 @@ const CURSOR_ICONS = {
 ## Prepares UI, connects signals, and sets initial tool/weather.
 func _ready() -> void:
 	# play background audio
-	$BackgroundNoise.play()
-	
-	
+	sounds.BackgroundNoise()
 	seed_bag.hide()
 	
 	# Initialize money display
@@ -67,12 +66,12 @@ func _ready() -> void:
 	tool_system.tool_changed.connect(_on_tool_changed)
 	
 	# Default tool
-	tool_system.select_tool(ToolSystem.Tool.NONE)
+	tool_system.select_tool(ToolSystem.Tool.SHOVEL)
 	
 	# Pause button
 	if pause_btn.pressed:
 			if first:
-				$MenuOpen.play()
+				sounds.mOpenSound()
 	pause_btn.pressed.connect(_toggle_pause)
 	pause_menu.resume_requested.connect(_resume_game)
 	pause_menu.options_requested.connect(_open_options_from_pause)
@@ -102,7 +101,7 @@ func _on_tool_changed(t: ToolSystem.Tool) -> void:
 	if first:
 		first = false
 	else:
-		$Switchingtool.play()
+		sounds.switchingtoolsSound()
 	# Reset highlights
 	for btn in [tool_hoe, tool_water, tool_shovel]:
 		btn.modulate = Color.WHITE
@@ -143,7 +142,7 @@ func _toggle_pause() -> void:
 ## Pauses the game and opens the pause menu.
 func _pause_game() -> void:
 	get_tree().paused = true
-	$MenuOpen.play()
+	sounds.mOpenSound()
 	pause_menu.open()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE) 
 
@@ -151,19 +150,19 @@ func _pause_game() -> void:
 func _resume_game() -> void:
 	pause_menu.close()
 	get_tree().paused = false
-	$MenuClose.play()
+	sounds.mCloseSound()
 
 
 ## Opens the options menu from pause menu.
 func _open_options_from_pause() -> void:
 	pause_menu.hide()
-	$MenuOpen.play()
+	sounds.mOpenSound()
 	var opt: OptionsMenu = OptionsScene.instantiate()
 	opt.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	add_child(opt)   
 	opt.z_index = 999             
 	opt.closed.connect(func(_applied: bool):
-		$MenuClose.play()
+		sounds.mCloseSound()
 		opt.queue_free()
 		pause_menu.open()
 	)
