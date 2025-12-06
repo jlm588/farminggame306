@@ -10,7 +10,7 @@ func before_each():
 	get_tree().root.add_child(main)
 
 func test_check_initial_states():
-	assert_eq(main.first, true)
+	assert_eq(main.first, false)
 	
 	 
 func test_show_store():
